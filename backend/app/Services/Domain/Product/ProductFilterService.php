@@ -69,6 +69,16 @@ class ProductFilterService
             ? $productsCategories->reject(fn (ProductCategoryDomainObject $category) => $category->getIsHidden())
             : $productsCategories;
 
+        // A category holding no products at all is a leftover placeholder — the one every new
+        // event is created with, or one whose products were deleted. Publishing it prints its
+        // "no products" message ("There are no tickets available for this event") on the public
+        // page, which readers take for "sold out". Categories that only *lost* products during
+        // filtering (sold out, hidden behind a promo code) stay, so an organizer's own
+        // `no_products_message` can still explain why nothing is on offer.
+        $filteredCategories = $filteredCategories
+            ->reject(static fn (ProductCategoryDomainObject $category) => ($category->getProducts() ?? collect())->isEmpty())
+            ->values();
+
         if ($products->isEmpty()) {
             return $filteredCategories;
         }

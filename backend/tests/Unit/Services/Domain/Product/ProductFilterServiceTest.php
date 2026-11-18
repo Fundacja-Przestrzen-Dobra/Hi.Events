@@ -20,6 +20,7 @@ use HiEvents\Services\Domain\Product\DTO\ProductFilterEventContextDTO;
 use HiEvents\Services\Domain\Product\ProductFilterService;
 use HiEvents\Services\Domain\Product\ProductPriceService;
 use HiEvents\Services\Domain\Tax\TaxAndFeeCalculationService;
+use Illuminate\Support\Collection;
 use Mockery;
 use Mockery\MockInterface;
 use Tests\TestCase;
@@ -217,6 +218,60 @@ class ProductFilterServiceTest extends TestCase
         $this->assertTrue($prices[0]->isSoldOut());
         $this->assertTrue($prices[1]->isAvailable());
         $this->assertFalse($prices[1]->isLockedBehindEarlierTier());
+    }
+
+    public function test_filter_drops_a_category_that_has_no_products_at_all(): void
+    {
+        $product = $this->createFreeProduct(id: 1, priceId: 100, productCategoryId: 6);
+        $placeholder = $this->createCategory(id: 5, products: collect());
+        $real = $this->createCategory(id: 6, products: collect([$product]));
+
+        $this->expectAccountConfigurationLoad();
+        $this->expectQuantities([
+            $this->createQuantityDto(productId: 1, priceId: 100, quantityAvailable: 5),
+        ]);
+
+        $result = $this->service->filter(collect([$placeholder, $real]));
+
+        $this->assertSame([6], $result->map(fn (ProductCategoryDomainObject $category) => $category->getId())->all());
+    }
+
+    public function test_filter_returns_nothing_when_every_category_is_an_empty_placeholder(): void
+    {
+        $result = $this->service->filter(collect([
+            $this->createCategory(id: 5, products: collect()),
+            $this->createCategory(id: 6, products: collect()),
+        ]));
+
+        $this->assertTrue($result->isEmpty());
+    }
+
+    public function test_filter_keeps_a_category_whose_products_only_disappeared_while_filtering(): void
+    {
+        $soldOut = $this->createFreeProduct(id: 1, priceId: 100)
+            ->setHideWhenSoldOut(true);
+        $category = $this->createCategory(id: 5, products: collect([$soldOut]));
+
+        $this->expectAccountConfigurationLoad();
+        $this->expectQuantities([
+            $this->createQuantityDto(productId: 1, priceId: 100, quantityAvailable: 0),
+        ]);
+
+        $result = $this->service->filter(collect([$category]));
+
+        $this->assertCount(1, $result);
+        $this->assertTrue($result->first()->getProducts()->isEmpty());
+    }
+
+    private function createCategory(int $id, Collection $products): ProductCategoryDomainObject
+    {
+        $category = new ProductCategoryDomainObject;
+        $category->setId($id);
+        $category->setName('Zapisy');
+        $category->setIsHidden(false);
+        $category->setProducts($products);
+
+        return $category;
     }
 
     private function createSequentialTieredProduct(): ProductDomainObject
