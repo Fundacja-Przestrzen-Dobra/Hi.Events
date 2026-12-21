@@ -314,3 +314,23 @@ Kolejność wyboru języka na żądanie zostaje upstreamowa (`SetUserLocaleMiddl
 `locale` → język zapisany przy użytkowniku → `Accept-Language`. Zmiana dotyczy więc **tylko
 zachowania domyślnego**, gdy żadne z tych źródeł nic nie mówi — i tylko tego brakowało, żeby
 instancja była konsekwentnie polska.
+
+## v14 — nagłówek portalu na publicznych stronach zapisów (2026-12-21)
+
+Publiczna strona wydarzenia (i strona organizatora) nie miała nagłówka portalu — wejście z
+malzenstwo.org „gubiło” markę i drogę powrotną (zostawała tylko stopka Hi.Events z wymaganym
+„Powered by Hi.Events”, co jest zgodne z licencją).
+
+Dodane: `frontend/src/components/layouts/PortalHeader/` (`PortalHeader.tsx` +
+`PortalHeader.module.scss`) — pasek w barwach portalu (kremowe tło, granat `#23415c`) z logo
+„Małżeństwo.org”, linkami do Wydarzeń, Kalendarza, Bazy wiedzy i O platformie oraz przyciskiem
+„← Wszystkie wydarzenia” (na wąskich ekranach linki nawigacji są schowane).
+
+Zmodyfikowane pliki upstreamu:
+
+| plik | zmiana |
+| --- | --- |
+| `frontend/src/components/layouts/EventHomepage/index.tsx` | renderuje `<PortalHeader/>` nad arkuszem wydarzenia (pomijane w podglądzie panelu) |
+| `frontend/src/components/layouts/OrganizerHomepage/index.tsx` | to samo dla publicznej strony organizatora |
+
+Stopka Hi.Events i atrybucja „Powered by Hi.Events” zostają bez zmian.

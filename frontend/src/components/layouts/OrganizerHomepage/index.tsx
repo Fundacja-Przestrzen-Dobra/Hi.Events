@@ -24,6 +24,7 @@ import {CoverMedia} from "../HomepageFrame/CoverMedia.tsx";
 import {scrollBehavior} from "../../../utilites/motion.ts";
 import {sizedImageUrl} from "../../../utilites/imageTransform.ts";
 import {OrganizerPastEventsSection} from "./OrganizerPastEventsSection.tsx";
+import {PortalHeader} from "../PortalHeader/PortalHeader.tsx";
 
 interface OrganizerHomepageProps {
     organizer?: Organizer;
@@ -237,6 +238,7 @@ export const OrganizerHomepage = ({
 
     return (
         <>
+            {!isPreview && <PortalHeader/>}
             {!isPreview && organizer.status && organizer.id && (
                 <StatusToggle
                     entityType="organizer"

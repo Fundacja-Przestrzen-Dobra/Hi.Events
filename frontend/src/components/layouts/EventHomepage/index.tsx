@@ -35,6 +35,7 @@ import {CheckoutBar, CheckoutBarMode} from "./CheckoutBar.tsx";
 import {useInViewport, useStickyRail} from "./hooks.ts";
 import {scrollBehavior} from "../../../utilites/motion.ts";
 import {resolveEventLayout} from "../../../constants/eventLayouts.ts";
+import {PortalHeader} from "../PortalHeader/PortalHeader.tsx";
 
 interface EventHomepageProps {
     event?: Event;
@@ -258,6 +259,7 @@ const EventHomepage = ({...loaderData}: EventHomepageProps) => {
 
     return (
         <>
+            {!isPreview && <PortalHeader/>}
             {!isPreview && event.status && event.id && (
                 <StatusToggle
                     entityType="event"
