@@ -334,3 +334,13 @@ Zmodyfikowane pliki upstreamu:
 | `frontend/src/components/layouts/OrganizerHomepage/index.tsx` | to samo dla publicznej strony organizatora |
 
 Stopka Hi.Events i atrybucja „Powered by Hi.Events” zostają bez zmian.
+
+## v15 — polski komunikat limitu prób (429) (2026-12-22)
+
+Laravel buduje odpowiedź 429 z zaszytym angielskim tekstem „Too Many Attempts.”, więc osoba
+łącząca się z sieci współdzielonej (sala, szkoła) widziała po polsku tylko angielski toast.
+`Handler::render` przechwytuje teraz `ThrottleRequestsException` i zwraca przetłumaczony
+komunikat z `backend/lang/pl.json` („Zbyt wiele prób. Odczekaj chwilę i spróbuj ponownie.”),
+zachowując nagłówki `Retry-After`. Pozostałe komunikaty (wyprzedane, brak miejsc) już są
+tłumaczone przez `lang/pl.json` i frontend.
+

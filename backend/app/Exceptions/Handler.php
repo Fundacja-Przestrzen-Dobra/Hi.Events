@@ -6,6 +6,7 @@ use HiEvents\Enterprise\Licensing\Exceptions\FeatureNotLicensedException;
 use HiEvents\Enterprise\Sso\Exceptions\SsoRequiredException;
 use HiEvents\Services\Domain\Auth\AuthUserService;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -91,6 +92,14 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Throwable $exception)
     {
+        // Laravel builds the 429 with the hardcoded English "Too Many Attempts."; give the
+        // visitor the localized message (lang/pl.json) and keep the Retry-After headers.
+        if ($exception instanceof ThrottleRequestsException) {
+            return response()->json([
+                'message' => __('Too Many Attempts.'),
+            ], Response::HTTP_TOO_MANY_REQUESTS, $exception->getHeaders());
+        }
+
         if ($exception instanceof ResourceNotFoundException || $exception instanceof SymfonyResourceNotFoundException) {
             return response()->json([
                 'message' => $exception->getMessage() ?: 'Resource not found',
