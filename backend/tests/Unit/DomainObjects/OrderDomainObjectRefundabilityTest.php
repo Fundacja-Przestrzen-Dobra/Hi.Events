@@ -48,6 +48,15 @@ class OrderDomainObjectRefundabilityTest extends TestCase
         $this->assertTrue($order->isRefundable());
     }
 
+
+    public function test_a_payu_order_is_refundable_but_not_paid_outside_the_platform(): void
+    {
+        $order = $this->createOrder(paymentProvider: PaymentProviders::PAYU->name);
+
+        $this->assertFalse($order->isPaidOutsidePlatform());
+        $this->assertTrue($order->isRefundable());
+    }
+
     public function test_an_order_without_a_provider_that_was_not_manually_created_is_not_refundable(): void
     {
         $order = $this->createOrder(paymentProvider: null);

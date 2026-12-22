@@ -133,10 +133,15 @@ class PayuClient
 
         $body = $response->json() ?? [];
 
+        $statusCode = strtoupper((string) ($body['status']['statusCode'] ?? ''));
+        $successful = $response->successful() && ($statusCode === '' || $statusCode === 'SUCCESS');
+
         return new RefundResultDTO(
-            success: $response->successful(),
+            success: $successful,
             providerReference: $body['refund']['refundId'] ?? null,
-            message: $body['status']['statusDesc'] ?? null,
+            message: $body['status']['statusDesc']
+                ?? $body['refund']['status']
+                ?? ($successful ? null : mb_substr(strip_tags($response->body()), 0, 300)),
             rawResponse: $body,
         );
     }

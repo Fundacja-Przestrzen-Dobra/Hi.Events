@@ -374,7 +374,11 @@ class OrderDomainObject extends Generated\OrderDomainObjectAbstract implements I
     {
         return ! $this->isFreeOrder()
             && $this->getStatus() !== OrderPaymentStatus::AWAITING_OFFLINE_PAYMENT->name
-            && ($this->getPaymentProvider() === PaymentProviders::STRIPE->name || $this->isPaidOutsidePlatform())
+            && (
+                $this->getPaymentProvider() === PaymentProviders::STRIPE->name
+                || $this->getPaymentProvider() === PaymentProviders::PAYU->name
+                || $this->isPaidOutsidePlatform()
+            )
             && $this->getRefundStatus() !== OrderRefundStatus::REFUNDED->name;
     }
 

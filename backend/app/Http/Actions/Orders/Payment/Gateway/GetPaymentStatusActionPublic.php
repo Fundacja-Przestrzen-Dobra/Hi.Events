@@ -119,6 +119,11 @@ class GetPaymentStatusActionPublic extends BaseAction
                 continue;
             }
 
+            Order::query()
+                ->where('id', $order->id)
+                ->whereNull('payment_provider')
+                ->update(['payment_provider' => $provider->value]);
+
             try {
                 $this->markOrderAsPaidHandler->handle(new MarkOrderAsPaidDTO(
                     eventId: (int) $order->event_id,

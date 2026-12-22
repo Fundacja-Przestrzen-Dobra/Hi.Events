@@ -99,6 +99,11 @@ class PaymentWebhookActionPublic extends BaseAction
             return;
         }
 
+        Order::query()
+            ->where('id', $order->id)
+            ->whereNull('payment_provider')
+            ->update(['payment_provider' => $provider->value]);
+
         // Reuse the same domain transition the organizer uses to confirm an
         // offline payment, so attendee statuses, invoices and e-mails stay
         // consistent across providers.

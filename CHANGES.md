@@ -344,3 +344,33 @@ komunikat z `backend/lang/pl.json` („Zbyt wiele prób. Odczekaj chwilę i spr�
 zachowując nagłówki `Retry-After`. Pozostałe komunikaty (wyprzedane, brak miejsc) już są
 tłumaczone przez `lang/pl.json` i frontend.
 
+## v16 — zwroty PayU z panelu (2026-12-22)
+
+PayU dziedziczyło routing zwrotów po Stripe: `RefundOrderHandler` kierował każdy paid-online
+order do handlera Stripe, więc próba zwrotu zamówienia PayU kończyła się błędem „There is no
+Stripe data associated with this order.”, a `isOrderRefundable()` w ogóle nie dopuszczało PAYU.
+
+Dodane / zmienione:
+
+| plik | zmiana |
+| --- | --- |
+| `backend/app/Services/Application/Handlers/Order/Payment/PayU/RefundPayuOrderHandler.php` | nowy handler: waliduje zamówienie i płatność PayU (`order_payments` status `PAID`), woła `PaymentGatewayRegistry` → `PayuGateway::refund()` (POST `.../orders/{orderId}/refunds`), zapisuje `order_refunds` (provider `PAYU`, refund_id z PayU), zwiększa `orders.total_refunded`, ustawia `refund_status`, aktualizuje statystyki, emituje `order.refunded` i opcjonalnie wysyła `OrderRefunded` |
+| `backend/app/Services/Application/Handlers/Order/RefundOrderHandler.php` | routing po providerze: offline → handler offline, `PAYU` → nowy handler, `STRIPE` → handler Stripe; fallback po `order_payments` (gdy `orders.payment_provider` nie ustawione); jasny błąd zamiast odwołania do Stripe dla nieobsługiwanych przypadków |
+| `backend/app/Services/Domain/Payment/Gateway/PayU/PayuClient.php` | `refund()` uznaje sukces tylko przy HTTP 2xx i `status.statusCode=SUCCESS`; komunikat błędu z PayU (`statusDesc` / `refund.status` / treść odpowiedzi) |
+| `backend/app/DomainObjects/OrderDomainObject.php` | `isRefundable()` dopuszcza `PAYU` |
+| `backend/app/Http/Actions/Orders/Payment/Gateway/GetPaymentStatusActionPublic.php`, `PaymentWebhookActionPublic.php` | po potwierdzeniu płatności ustawiają `orders.payment_provider` (gdy puste) |
+| `frontend/src/utilites/orderHelper.ts` | `isOrderRefundable()` dopuszcza `PAYU` (modal anulowania pokazuje „Also refund this order”) |
+| `backend/lang/pl.json` | komunikaty błędów zwrotu PayU po polsku |
+| testy | `RefundOrderHandlerTest` (routing PayU), `OrderDomainObjectRefundabilityTest` (PAYU refundable) |
+
+Zweryfikowane lokalnie na obrazie `hi.events-malzenstwo:v2.2.0-payu` z podstawionym fake
+gatewayem PayU: pełny zwrot 20 zł → `status=CANCELLED`, `payment_provider=PAYU`,
+`refund_status=REFUNDED`, `total_refunded=20`, wiersz `order_refunds` (`provider=PAYU`,
+`refund_id=FAKE-REF-1`, `status=succeeded`), wywołanie z poprawnym `provider_reference` i kwotą
+2000 groszy. Ścieżka błędu PayU → polski komunikat „Zwrot PayU nie powiódł się: …”, brak zmian w
+DB. Ponowny zwrot → „To zamówienie zostało już w całości zwrócone.”.
+
+Zakres: zwroty z panelu Hi.Events (częściowe i pełne). Automatyczne rozliczanie zwrotów
+zrobionych ręcznie w panelu PayU (webhook `REFUND`) i reporting organizatora po stronie forka
+nadal poza zakresem (slice 5 z `docs/04-architektura/payment-providers-adapter.md`).
+
