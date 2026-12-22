@@ -140,7 +140,11 @@ class PayuClient
 
     public function captureOrder(string $payuOrderId): bool
     {
-        $response = $this->client()->post('/api/v2_1/orders/' . rawurlencode($payuOrderId) . '/captures');
+        // PayU requires an explicitly empty body with Content-Type: application/json;
+        // a missing/JSON array body returns ERROR_SYNTAX (Bad syntax).
+        $response = $this->client()
+            ->withBody('', 'application/json')
+            ->post('/api/v2_1/orders/' . rawurlencode($payuOrderId) . '/captures');
         $body = $response->json() ?? [];
         $statusCode = strtoupper((string) ($body['status']['statusCode'] ?? ''));
 
@@ -149,12 +153,16 @@ class PayuClient
 
     public function refund(string $payuOrderId, RefundRequestDTO $request): RefundResultDTO
     {
+        // PayU expects the refund data nested under "refund" (a bare object is rejected
+        // with "field: refund, may not be null").
         $response = $this->client()->post(
             '/api/v2_1/orders/' . rawurlencode($payuOrderId) . '/refunds',
             [
-                'description' => $request->description,
-                'amount' => (string) $request->amount->toMinorUnit(),
-                'currencyCode' => $request->amount->getMoney()->getCurrency()->getCurrencyCode(),
+                'refund' => [
+                    'description' => $request->description,
+                    'amount' => (string) $request->amount->toMinorUnit(),
+                    'currencyCode' => $request->amount->getMoney()->getCurrency()->getCurrencyCode(),
+                ],
             ]
         );
 
