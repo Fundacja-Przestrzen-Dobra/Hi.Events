@@ -109,6 +109,24 @@ class PayuClient
 
     public function getOrder(string $payuOrderId): PaymentStatusDTO
     {
+        $status = $this->fetchOrder($payuOrderId);
+
+        // POS accounts with auto-receive disabled (the public sandbox POS among them) leave
+        // an authorised payment in WAITING_FOR_CONFIRMATION and expect the shop to capture
+        // it. Capture it right away so the payment settles like it does with auto-receive on.
+        $rawStatus = strtoupper((string) ($status->rawResponse['orders'][0]['status'] ?? ''));
+        if ($rawStatus === 'WAITING_FOR_CONFIRMATION' && $this->captureOrder($payuOrderId)) {
+            $refreshed = $this->fetchOrder($payuOrderId);
+            if ($refreshed->status !== PaymentEventStatus::PENDING) {
+                return $refreshed;
+            }
+        }
+
+        return $status;
+    }
+
+    private function fetchOrder(string $payuOrderId): PaymentStatusDTO
+    {
         $response = $this->client()->get('/api/v2_1/orders/' . rawurlencode($payuOrderId));
         $body = $response->json() ?? [];
         $order = $body['orders'][0] ?? [];
@@ -118,6 +136,15 @@ class PayuClient
             status: $this->mapStatus((string) ($order['status'] ?? '')),
             rawResponse: $body,
         );
+    }
+
+    public function captureOrder(string $payuOrderId): bool
+    {
+        $response = $this->client()->post('/api/v2_1/orders/' . rawurlencode($payuOrderId) . '/captures');
+        $body = $response->json() ?? [];
+        $statusCode = strtoupper((string) ($body['status']['statusCode'] ?? ''));
+
+        return $response->successful() && ($statusCode === '' || $statusCode === 'SUCCESS');
     }
 
     public function refund(string $payuOrderId, RefundRequestDTO $request): RefundResultDTO

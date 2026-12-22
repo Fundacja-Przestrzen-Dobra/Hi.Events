@@ -370,6 +370,13 @@ gatewayem PayU: pełny zwrot 20 zł → `status=CANCELLED`, `payment_provider=PA
 2000 groszy. Ścieżka błędu PayU → polski komunikat „Zwrot PayU nie powiódł się: …”, brak zmian w
 DB. Ponowny zwrot → „To zamówienie zostało już w całości zwrócone.”.
 
+Dodatkowo (ten sam dzień, po teście sandbox): `PayuClient::getOrder()` rozpoznaje status
+`WAITING_FOR_CONFIRMATION` (POS z wyłączonym auto-capture — m.in. publiczny POS sandboxa) i
+wywołuje `POST /api/v2_1/orders/{id}/captures`, po czym ponownie pobiera status; bez tego
+płatność zaakceptowana na sandboxie nigdy nie przechodziła w `COMPLETED`. `APP_URL` w
+`.env.zapisy` musi wskazywać `https://zapisy.malzenstwo.org` — bez niego `notifyUrl` w PayU
+wskazywał `http://localhost:5173` i webhook nigdy nie docierał.
+
 Zakres: zwroty z panelu Hi.Events (częściowe i pełne). Automatyczne rozliczanie zwrotów
 zrobionych ręcznie w panelu PayU (webhook `REFUND`) i reporting organizatora po stronie forka
 nadal poza zakresem (slice 5 z `docs/04-architektura/payment-providers-adapter.md`).
