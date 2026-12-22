@@ -7,6 +7,7 @@ use HiEvents\DomainObjects\Enums\EventType;
 use HiEvents\DomainObjects\Enums\HomepageBackgroundType;
 use HiEvents\DomainObjects\Enums\ImageType;
 use HiEvents\DomainObjects\Enums\PaymentProviders;
+use HiEvents\DomainObjects\Enums\QuestionBelongsTo;
 use HiEvents\DomainObjects\Enums\ProductTerminology;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
@@ -24,6 +25,7 @@ use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
+use HiEvents\Repository\Interfaces\QuestionRepositoryInterface;
 use HiEvents\Services\Infrastructure\HtmlPurifier\HtmlPurifierService;
 use Illuminate\Config\Repository;
 use Illuminate\Database\DatabaseManager;
@@ -45,6 +47,7 @@ class CreateEventService
         private readonly EventOccurrenceRepositoryInterface $occurrenceRepository,
         private readonly CheckInListRepositoryInterface $checkInListRepository,
         private readonly BoxOfficeRepositoryInterface $boxOfficeRepository,
+        private readonly QuestionRepositoryInterface $questionRepository,
     ) {}
 
     /**
@@ -77,9 +80,46 @@ class CreateEventService
 
             $this->createSystemDefaultCheckInList($event);
             $this->createSystemDefaultBoxOffice($event);
+            $this->createDefaultQuestions($event);
 
             return $event;
         });
+    }
+
+    /**
+     * Copies the organizer's baseline registration questions (config
+     * malzenstwo.default_event_questions.<organizerId>) into the new event.
+     * Event-specific questions can be added afterwards in the panel.
+     */
+    private function createDefaultQuestions(EventDomainObject $event): void
+    {
+        $templates = config('malzenstwo.default_event_questions.' . $event->getOrganizerId(), []);
+
+        if (! is_array($templates) || $templates === []) {
+            return;
+        }
+
+        foreach (array_values($templates) as $index => $template) {
+            $type = (string) ($template['type'] ?? '');
+            $options = $template['options'] ?? null;
+
+            if (! in_array($type, ['SINGLE_LINE_TEXT', 'MULTI_LINE_TEXT', 'CHECKBOX', 'RADIO', 'DROPDOWN', 'MULTI_SELECT_DROPDOWN', 'DATE', 'PHONE', 'ADDRESS'], true)) {
+                continue;
+            }
+
+            $this->questionRepository->create([
+                'event_id' => $event->getId(),
+                'title' => (string) ($template['title'] ?? ''),
+                'description' => $template['description'] ?? null,
+                'type' => $type,
+                'required' => (bool) ($template['required'] ?? false),
+                'options' => $options,
+                'is_hidden' => false,
+                'belongs_to' => QuestionBelongsTo::ORDER->name,
+                'applies_to_all_tickets' => false,
+                'order' => $index + 1,
+            ]);
+        }
     }
 
     private function createSystemDefaultBoxOffice(EventDomainObject $event): void

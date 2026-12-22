@@ -28,4 +28,40 @@ return [
         'second_key' => env('PAYU_SECOND_KEY'),
         'sandbox' => (bool) env('PAYU_SANDBOX', true),
     ],
+
+    /*
+     * Standard registration questions copied into every newly created event of the
+     * given organizer (keyed by organizer id; Fundacja Przestrzeń Dobra = 1).
+     * Extra event-specific questions can still be added in the panel — these are only
+     * the baseline (spouse's first name, spouse informed, terms & privacy acceptance).
+     */
+    'default_event_questions' => [
+        1 => [
+            [
+                'title' => 'Imię współmałżonka / współmałżonki',
+                'description' => 'Podaj wyłącznie imię współmałżonka lub współmałżonki — nazwisko nie jest potrzebne.',
+                'type' => 'SINGLE_LINE_TEXT',
+                'required' => true,
+                'options' => null,
+            ],
+            [
+                'title' => 'Oświadczenie o poinformowaniu współmałżonka',
+                'description' => 'Potwierdzenie nie jest zgodą współmałżonka na przetwarzanie danych — dotyczy obowiązku poinformowania go o przekazaniu imienia Fundacji.',
+                'type' => 'CHECKBOX',
+                'required' => true,
+                'options' => [
+                    'Potwierdzam, że poinformowałem/am współmałżonka o przekazaniu jego/jej imienia Fundacji Przestrzeni Dobra oraz o przetwarzaniu tych danych zgodnie z polityką prywatności.',
+                ],
+            ],
+            [
+                'title' => 'Regulamin i polityka prywatności',
+                'description' => 'Zapis jest możliwy po potwierdzeniu zapoznania się z dokumentami Fundacji.',
+                'type' => 'CHECKBOX',
+                'required' => true,
+                'options' => [
+                    'Potwierdzam, że zapoznałem/am się z Regulaminem zapisów (https://malzenstwo.org/regulamin-zapisu) oraz Polityką prywatności (https://malzenstwo.org/prywatnosc) i akceptuję ich postanowienia.',
+                ],
+            ],
+        ],
+    ],
 ];

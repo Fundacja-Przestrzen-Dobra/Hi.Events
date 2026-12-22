@@ -384,3 +384,19 @@ Zakres: zwroty z panelu Hi.Events (częściowe i pełne). Automatyczne rozliczan
 zrobionych ręcznie w panelu PayU (webhook `REFUND`) i reporting organizatora po stronie forka
 nadal poza zakresem (slice 5 z `docs/04-architektura/payment-providers-adapter.md`).
 
+## v17 — automatyczne pytania rejestracyjne Fundacji dla nowych wydarzeń (2026-12-22)
+
+Nowe wydarzenie tworzone w instancji dla organizatora **Fundacja Przestrzeń Dobra
+(`organizer_id = 1`)** dostaje automatycznie trzy wymagane pytania ORDER-level:
+
+1. „Imię współmałżonka / współmałżonki” (SINGLE_LINE_TEXT, tylko imię),
+2. „Oświadczenie o poinformowaniu współmałżonka” (CHECKBOX),
+3. „Regulamin i polityka prywatności” (CHECKBOX z adresami dokumentów w treści).
+
+Szablon żyje w `backend/config/malzenstwo.php` → `default_event_questions.<organizerId>`
+i jest kopiowany przez `CreateEventService::createDefaultQuestions()` w tej samej transakcji
+co tworzenie wydarzenia — działa dla panelu i API. Dodatkowe pytania specyficzne dla wydarzenia
+dodaje się normalnie w panelu; szablon ich nie usuwa ani nie nadpisuje. Organizatorzy spoza
+konfiguracji nie dostają żadnych pytań. Istniejące wydarzenia uzupełnia idempotentnie
+`ops/ensure-couple-questions.py` (portal repo).
+

@@ -18,6 +18,7 @@ use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
+use HiEvents\Repository\Interfaces\QuestionRepositoryInterface;
 use HiEvents\Services\Domain\Event\CreateEventService;
 use HiEvents\Services\Infrastructure\HtmlPurifier\HtmlPurifierService;
 use Illuminate\Config\Repository;
@@ -54,6 +55,8 @@ class CreateEventServiceTest extends TestCase
 
     private BoxOfficeRepositoryInterface $boxOfficeRepository;
 
+    private QuestionRepositoryInterface $questionRepository;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -70,6 +73,8 @@ class CreateEventServiceTest extends TestCase
         $this->occurrenceRepository = Mockery::mock(EventOccurrenceRepositoryInterface::class);
         $this->checkInListRepository = Mockery::mock(CheckInListRepositoryInterface::class);
         $this->boxOfficeRepository = Mockery::mock(BoxOfficeRepositoryInterface::class);
+        $this->questionRepository = Mockery::mock(QuestionRepositoryInterface::class);
+        $this->questionRepository->shouldIgnoreMissing();
 
         $this->createEventService = new CreateEventService(
             $this->eventRepository,
@@ -84,6 +89,7 @@ class CreateEventServiceTest extends TestCase
             $this->occurrenceRepository,
             $this->checkInListRepository,
             $this->boxOfficeRepository,
+            $this->questionRepository,
         );
     }
 
