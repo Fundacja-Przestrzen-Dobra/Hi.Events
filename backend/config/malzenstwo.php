@@ -55,11 +55,11 @@ return [
             ],
             [
                 'title' => 'Regulamin i polityka prywatności',
-                'description' => 'Zapis jest możliwy po potwierdzeniu zapoznania się z dokumentami Fundacji.',
+                'description' => '<p>Przeczytaj przed zapisem: <a href="https://malzenstwo.org/regulamin-zapisu">Regulamin zapisów</a> · <a href="https://malzenstwo.org/prywatnosc">Polityka prywatności</a></p>',
                 'type' => 'CHECKBOX',
                 'required' => true,
                 'options' => [
-                    'Potwierdzam, że zapoznałem/am się z Regulaminem zapisów (https://malzenstwo.org/regulamin-zapisu) oraz Polityką prywatności (https://malzenstwo.org/prywatnosc) i akceptuję ich postanowienia.',
+                    'Potwierdzam, że zapoznałem/am się z Regulaminem zapisów oraz Polityką prywatności i akceptuję ich postanowienia.',
                 ],
             ],
         ],

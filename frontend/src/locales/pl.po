@@ -13513,7 +13513,7 @@ msgstr "Ref zamówienia"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:293
 msgid "Order Reference"
-msgstr "Referencja zamówienia"
+msgstr "Numer zamówienia"
 
 #: src/components/forms/WebhookForm/index.tsx:91
 msgid "Order Refunded"
@@ -23466,3 +23466,6 @@ msgstr "Przybliż"
 #: src/ee/seating/components/SeatMapZoomControls/index.tsx:20
 msgid "Zoom out"
 msgstr "Oddal"
+
+msgid "Full Name"
+msgstr "Imię i nazwisko"

@@ -400,3 +400,16 @@ dodaje się normalnie w panelu; szablon ich nie usuwa ani nie nadpisuje. Organiz
 konfiguracji nie dostają żadnych pytań. Istniejące wydarzenia uzupełnia idempotentnie
 `ops/ensure-couple-questions.py` (portal repo).
 
+## v18 — klikalne linki do regulaminu, polskie etykiety i logo w mailach (2026-12-23)
+
+- Pytanie „Regulamin i polityka prywatności”: linki do regulaminu zapisów i polityki prywatności
+  przeniesione do `description` jako HTML `<a href="…">…</a>` — `UserGeneratedContent` renderuje je
+  jako klikalne i automatycznie dodaje `target="_blank" rel="nofollow ugc noopener noreferrer"`.
+  Treść checkboxa bez surowych URL-i. Szablon nowych wydarzeń: `config/malzenstwo.php`;
+  istniejące wydarzenia synchronizuje `ops/ensure-couple-questions.py` (PUT + `option_renames`).
+- Polskie etykiety: `Order Reference` → „Numer zamówienia”; nowy msgid `Full Name` → „Imię i nazwisko”
+  w podsumowaniu zamówienia i panelu (zamiast ogólnego „Nazwa”).
+- `frontend/public/logos/malzenstwo-horizontal-dark.png` — logo do maili (config
+  `APP_EMAIL_LOGO_URL`); w nagłówku maila logo organizacji, w stopce pozostaje wymagane przez AGPL
+  §7b „Powered by Hi.Events” z linkiem do hi.events.
+

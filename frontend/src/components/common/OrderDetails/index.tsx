@@ -23,7 +23,7 @@ export const OrderDetails = ({order, event, cardVariant = 'lightGray'}: {
         <Card className={classes.orderDetails} variant={cardVariant}>
             <div className={classes.block}>
                 <div className={classes.title}>
-                    {t`Name`}
+                    {t`Full Name`}
                 </div>
                 <div className={classes.amount}>
                     {order.first_name} {order.last_name}

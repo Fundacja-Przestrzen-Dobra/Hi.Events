@@ -274,7 +274,7 @@ const OrderDetails = ({
         <SimpleGrid cols={{base: 1, sm: 2}} spacing="md">
             <DetailItem
                 icon={IconUser}
-                label={t`Name`}
+                label={t`Full Name`}
                 value={
                     <Group gap="xs" wrap="nowrap">
                         <span>{order.first_name} {order.last_name}</span>
