@@ -54,23 +54,23 @@ msgstr "{0} {1}"
 
 #: src/hooks/useCheckInController.tsx:311
 msgid "{0} {1} is already checked in"
-msgstr "{0} {1} został już zweryfikowany"
+msgstr "{0} {1} jest już odprawiony"
 
 #: src/hooks/useCheckInController.tsx:310
 msgid "{0} {1} is already checked in · {seatLabel}"
-msgstr "{0} {1} został już zweryfikowany · {seatLabel}"
+msgstr "{0} {1} jest już odprawiony · {seatLabel}"
 
 #: src/hooks/useCheckInController.tsx:195
 msgid "{0} <0>checked in</0>"
-msgstr "{0} <0>zweryfikowanych</0>"
+msgstr "<0>Odprawiono:</0> {0}"
 
 #: src/hooks/useCheckInController.tsx:194
 msgid "{0} <0>checked in</0> · {seatLabel}"
-msgstr "{0} <0>zweryfikowany</0> · {seatLabel}"
+msgstr "<0>Odprawiono:</0> {0} · {seatLabel}"
 
 #: src/hooks/useCheckInController.tsx:230
 msgid "{0} <0>checked out</0> successfully"
-msgstr "{0}: pomyślnie <0>cofnięto weryfikację</0>"
+msgstr "<0>Cofnięto odprawę:</0> {0}"
 
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:318
 msgid "{0} accessible"
@@ -189,7 +189,7 @@ msgstr "{0} miejsc"
 
 #: src/components/modals/ProductPurchasesModal/index.tsx:230
 msgid "{0} refunded order(s) include this product but haven't been cancelled, so they still count as sold. Cancel them if the items shouldn't count."
-msgstr "{0} zwrócone zamówienie(-a) zawiera ten produkt, ale nie zostało anulowane, więc nadal liczy się jako sprzedane. Anuluj je, jeśli pozycje nie powinny być liczone."
+msgstr "Niektóre zwrócone zamówienia ({0}) zawierają ten produkt, ale nie zostały anulowane, więc nadal liczą się jako sprzedane. Anuluj je, jeśli pozycje nie powinny być liczone."
 
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:71
 msgid "{0} removed"
@@ -334,7 +334,7 @@ msgstr "{cappedTotal} + bez limitu"
 
 #: src/components/common/CheckIn/CheckInInfoModal.tsx:55
 msgid "{checkedIn} / {total} checked in"
-msgstr "{checkedIn} / {total} zweryfikowanych"
+msgstr "{checkedIn} / {total} odprawionych"
 
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:210
 msgid "{completedCount} of {totalCount} steps complete"
@@ -494,7 +494,7 @@ msgstr "{minutes} minut i {seconds} sekund"
 
 #: src/components/layouts/OrganizerHomepage/EventList/index.tsx:105
 msgid "{moreDatesCount, plural, one {+# more date} other {+# more dates}}"
-msgstr "{moreDatesCount, plural, one {+# termin więcej} other {Więcej terminów: #}}"
+msgstr "{moreDatesCount, plural, one {+# termin} few {+# terminy} many {+# terminów} other {+# terminów}}"
 
 #: src/components/routes/event/Lineup/QuickAddPerson.tsx:55
 msgid "{name} added to the lineup"
@@ -530,7 +530,7 @@ msgstr "Miejsca do wybrania: {open}"
 
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/SellTab.tsx:409
 msgid "{open} to seat"
-msgstr "Bez miejsca: {open}"
+msgstr "{open} do rozsadzenia"
 
 #: src/components/routes/event/Questions/QuestionRow.tsx:98
 msgid "{optionCount, plural, one {# option} other {# options}}"
@@ -598,7 +598,7 @@ msgstr "{seatCount} miejsc"
 
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:28
 msgid "{seatsToChoose} to seat"
-msgstr "Bez miejsca: {seatsToChoose}"
+msgstr "{seatsToChoose} do rozsadzenia"
 
 #: src/ee/seating/components/SeatMapRenderer/index.tsx:200
 msgid "{selected} selected"
@@ -723,7 +723,7 @@ msgstr "<0>APP_LICENCE_KEY=development</0> odblokowuje miejsca rezerwowane, kas�
 
 #: src/components/common/CheckInListList/index.tsx:50
 msgid "<0>Check-in lists help you manage event entry by day, area, or ticket type. You can link tickets to specific lists such as VIP zones or Day 1 passes and share a secure check-in link with staff. No account is required. Check-in works on mobile, desktop, or tablet, using a device camera or HID USB scanner.                                </0>"
-msgstr "<0>Listy weryfikacyjne pomagają zarządzać wejściem na wydarzenie z podziałem na dni, strefy lub typy biletów. Możesz przypisać bilety do konkretnych list, takich jak strefy VIP czy wejściówki na 1. dzień, i udostępnić obsłudze bezpieczny link do weryfikacji. Założenie konta nie jest wymagane. Weryfikacja działa na urządzeniach mobilnych, komputerach i tabletach przy użyciu kamery urządzenia lub skanera USB HID.                                </0>"
+msgstr "<0>Listy odpraw pomagają zarządzać wejściem na wydarzenie z podziałem na dni, strefy lub typy biletów. Możesz przypisać bilety do konkretnych list, takich jak strefy VIP czy wejściówki na 1. dzień, i udostępnić obsłudze bezpieczny link do odprawy. Założenie konta nie jest wymagane. Odprawa działa na urządzeniach mobilnych, komputerach i tabletach przy użyciu kamery urządzenia lub skanera USB HID.</0>"
 
 #: src/components/forms/ProductForm/index.tsx:321
 msgid "<0>Please enter the price excluding taxes and fees.</0><1>Taxes and fees can be added below.</1>"
@@ -841,7 +841,7 @@ msgstr "1 dostępna godzina"
 
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/SellTab.tsx:409
 msgid "1 to seat"
-msgstr "1 bez miejsca"
+msgstr "1 do rozsadzenia"
 
 #: src/components/modals/SendMessageModal/index.tsx:122
 msgid "1 week before event"
@@ -922,7 +922,7 @@ msgstr "zmiana czasu trwania"
 
 #: src/components/common/CheckInListTable/index.tsx:287
 msgid "A check-in list lets staff scan tickets at the door on a phone, tablet, or USB scanner. Share the link with your team, no account needed."
-msgstr "Lista check-in pozwala obsłudze skanować bilety przy wejściu telefonem, tabletem lub skanerem USB. Udostępnij link zespołowi, konto nie jest potrzebne."
+msgstr "Lista odpraw pozwala obsłudze skanować bilety przy wejściu telefonem, tabletem lub skanerem USB. Udostępnij link zespołowi — konto nie jest potrzebne."
 
 #: src/components/routes/event/HomepageDesigner/LayoutPicker/index.tsx:31
 msgid "A compact, centred card"
@@ -1304,7 +1304,7 @@ msgstr "Dodaj czytnik kart"
 
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:147
 msgid "Add a cover image and theme to match your brand"
-msgstr "Dodaj obraz w tle i motyw pasujący do Twojej marki"
+msgstr "Dodaj obraz okładki i motyw pasujący do Twojej marki"
 
 #: src/components/common/WidgetEditor/installGuides.ts:81
 msgid "Add a Custom Liquid section where the widget should appear."
@@ -1329,7 +1329,7 @@ msgstr "Dodaj opis tej kasy"
 
 #: src/components/forms/CheckInListForm/index.tsx:145
 msgid "Add a description for this check-in list"
-msgstr "Dodaj opis dla tej listy weryfikacyjnej"
+msgstr "Dodaj opis dla tej listy odpraw"
 
 #: src/components/forms/QuestionForm/ConditionFields.tsx:50
 msgid "Add a question with options above this one to show it only for certain answers."
@@ -1532,7 +1532,7 @@ msgstr "Dodaj sekcję"
 
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:223
 msgid "Add slot"
-msgstr "Dodaj slot"
+msgstr "Dodaj przedział czasowy"
 
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/sectionEmptyState.ts:78
 msgid "Add some text below."
@@ -1635,7 +1635,7 @@ msgstr "Dodaj webhook"
 
 #: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:183
 msgid "Add your social media handles and website URL. These will be displayed on your public organizer page."
-msgstr "Dodaj swoje uchwyty mediów społecznościowych i URL strony internetowej. Będą wyświetlane na Twojej publicznej stronie organizatora."
+msgstr "Dodaj swoje nazwy użytkownika w mediach społecznościowych i adres URL strony internetowej. Będą wyświetlane na Twojej publicznej stronie organizatora."
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:484
 #: src/components/forms/ProductForm/ledgerSummaries.ts:128
@@ -1793,7 +1793,7 @@ msgstr "Partnerzy wyeksportowani"
 
 #: src/components/common/AffiliateTable/index.tsx:61
 msgid "Affiliates help you track sales generated by partners and influencers. Create affiliate codes and share them to monitor performance."
-msgstr "Programy partnerskie pomagają śledzić sprzedaż generowaną przez partnerów i influencerów. Twórz kody partnerskie i udostępniaj je, aby monitorować wyniki."
+msgstr "Partnerzy pomagają śledzić sprzedaż generowaną przez partnerów i influencerów. Twórz kody partnerskie i udostępniaj je, aby monitorować wyniki."
 
 #: src/components/routes/welcome/index.tsx:419
 msgid "After your event is created, you can choose how often it repeats from the dashboard."
@@ -1971,7 +1971,7 @@ msgstr "Wszystkie metody logowania"
 
 #: src/components/layouts/EventHomepage/Lineup/ScheduleTimeline.tsx:136
 msgid "All stages"
-msgstr "Wszystkie sceny"
+msgstr "Wszystkie etapy"
 
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:109
 msgid "All Statuses"
@@ -2191,7 +2191,7 @@ msgstr "Opcjonalny opis kategorii wyświetlany na stronie wydarzenia."
 
 #: src/components/forms/ProductForm/index.tsx:595
 msgid "An optional message to display on the highlighted product, e.g. \"Selling fast 🔥\" or \"Best value\""
-msgstr "Opcjonalna wiadomość do wyświetlenia na wyróżnionym produkcie, np. \"Sprzedaje się szybko 🔥\" lub \"Najlepsza wartość\""
+msgstr "Opcjonalna wiadomość do wyświetlenia na wyróżnionym produkcie, np. \"Sprzedaje się szybko 🔥\" lub \"Najlepsza oferta\""
 
 #: src/components/common/TeamAccessFields/index.tsx:235
 msgid "An organizer gives access to all of its events, including new ones."
@@ -2305,7 +2305,7 @@ msgstr "Dowolny termin"
 
 #: src/components/routes/event/Settings/Sections/EmailSettings/GeneralEmailSettings.tsx:62
 msgid "Any queries from product holders will be sent to this email address. This will also be used as the \"reply-to\" address for all emails sent from this event"
-msgstr "Wszelkie zapytania od nabywców produktów będą przesyłane na ten adres e-mail. Będzie on również używany jako adres do odpowiedzi \"odpowiedz-do\" dla wszystkich wiadomości wysyłanych w ramach tego wydarzenia"
+msgstr "Wszelkie zapytania od nabywców produktów będą przesyłane na ten adres e-mail. Będzie on również używany jako adres \"reply-to\" dla wszystkich e-maili wysyłanych w ramach tego wydarzenia"
 
 #: src/components/common/CapacityHelp/index.tsx:151
 msgid "Any single date can differ: change its capacity in Edit Date, or a ticket's per-date quantity on that date's Products tab."
@@ -2317,7 +2317,7 @@ msgstr "Dowolna strona (HTML)"
 
 #: src/ee/sso/components/SingleSignOn/AccessSettings.tsx:86
 msgid "Anyone {providerName} lets in with an email on a verified domain joins this account the first time they sign in. Removed or deactivated members are never added back."
-msgstr "Każda osoba, którą {providerName} wpuści z adresem e-mail z zweryfikowanej domeny, dołączy do tego konta przy pierwszym logowaniu. Usunięci lub dezaktywowani członkowie nigdy nie są dodawani ponownie."
+msgstr "Każda osoba, którą {providerName} wpuści z adresem e-mail ze zweryfikowanej domeny, dołączy do tego konta przy pierwszym logowaniu. Usunięci lub dezaktywowani członkowie nigdy nie są dodawani ponownie."
 
 #: src/ee/box-office/components/modals/BoxOfficePinModal/index.tsx:73
 msgid "Anyone with this link and PIN can sell tickets for this event, like a shared document link. The PIN won't be shown again, but you can reset it any time from the box office menu."
@@ -2393,7 +2393,7 @@ msgstr "Dotyczy 1 produktu"
 
 #: src/components/forms/CheckInListForm/index.tsx:175
 msgid "Applies to anyone opening the shared check-in link without being signed in. Logged-in team members always see everything."
-msgstr "Dotyczy każdego, kto otworzy udostępniony link do weryfikacji bez logowania. Zalogowani członkowie zespołu zawsze widzą wszystko."
+msgstr "Dotyczy każdego, kto otworzy udostępniony link do odprawy bez logowania. Zalogowani członkowie zespołu zawsze widzą wszystko."
 
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:64
 msgid "Applies to each date in your schedule"
@@ -2401,7 +2401,7 @@ msgstr "Dotyczy każdej daty w harmonogramie"
 
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:56
 msgid "Applies to each date in your schedule. Dates with a capacity are also limited by it. You can override it for a single date on the Occurrence Schedule page."
-msgstr "Dotyczy każdej daty w harmonogramie. Daty z pojemnością są dodatkowo przez nią ograniczone. Możesz nadpisać tę wartość dla pojedynczej daty na stronie Harmonogram dat."
+msgstr "Dotyczy każdej daty w harmonogramie. Daty z pojemnością są dodatkowo przez nią ograniczone. Możesz nadpisać tę wartość dla pojedynczej daty na stronie Harmonogram terminów."
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:365
 msgid "Applies to every {0}, non-cancelled date in this event — including dates not currently loaded."
@@ -2595,11 +2595,11 @@ msgstr "Czy na pewno chcesz wyjść?"
 
 #: src/components/layouts/Event/index.tsx:210
 msgid "Are you sure you want to make this event draft? This will make the event invisible to the public"
-msgstr "Czy na pewno chcesz zrobić to wydarzenie szkicem? To sprawi, że wydarzenie będzie niewidoczne dla publiczności"
+msgstr "Czy na pewno chcesz zmienić to wydarzenie na szkic? To sprawi, że wydarzenie będzie niewidoczne dla publiczności"
 
 #: src/components/layouts/OrganizerLayout/index.tsx:168
 msgid "Are you sure you want to make this organizer draft? This will make the organizer page invisible to the public"
-msgstr "Czy na pewno chcesz zrobić tę stronę organizatora szkicem? To sprawi, że strona organizatora będzie niewidoczna dla publiczności"
+msgstr "Czy na pewno chcesz zmienić tego organizatora na szkic? To sprawi, że strona organizatora będzie niewidoczna dla publiczności"
 
 #: src/components/layouts/OrganizerLayout/index.tsx:169
 msgid "Are you sure you want to make this organizer public? This will make the organizer page visible to the public"
@@ -2668,7 +2668,7 @@ msgstr "Czy na pewno chcesz usunąć to przypisanie pojemności?"
 #: src/components/common/CheckInListList/index.tsx:184
 #: src/components/common/CheckInListTable/index.tsx:233
 msgid "Are you sure you would like to delete this Check-In List?"
-msgstr "Czy na pewno chcesz usunąć tę listę weryfikacyjną?"
+msgstr "Czy na pewno chcesz usunąć tę listę odpraw?"
 
 #: src/components/routes/organizer/Payments/Vat/VatSettingsForm.tsx:194
 msgid "Are you VAT registered in the EU?"
@@ -2718,7 +2718,7 @@ msgstr "Poproś kupujących o podanie numeru zamówienia przy płatności"
 
 #: src/components/forms/QuestionForm/index.tsx:224
 msgid "Ask for"
-msgstr "Pytaj dla"
+msgstr "Pytaj o"
 
 #: src/components/routes/event/Questions/AttendeeDetailsSetting.tsx:17
 msgid "Ask for each attendee's name and email"
@@ -2794,11 +2794,11 @@ msgstr "Na tym wydarzeniu"
 
 #: src/ee/seating/components/routes/event/Seating/AttachSeatMap.tsx:40
 msgid "Attach a venue seat map to sell reserved seats for this event."
-msgstr "Podłącz mapę miejsc obiektu, aby sprzedawać miejsca z rezerwacją na to wydarzenie."
+msgstr "Dołącz mapę miejsc obiektu, aby sprzedawać miejsca z rezerwacją na to wydarzenie."
 
 #: src/ee/seating/components/routes/event/Seating/AttachSeatMap.tsx:90
 msgid "Attach seat map"
-msgstr "Podłącz mapę miejsc"
+msgstr "Dołącz mapę miejsc"
 
 #: src/components/routes/organizer/Payments/Vat/VatSettingsForm.tsx:96
 msgid "Attempts"
@@ -2806,7 +2806,7 @@ msgstr "Próby"
 
 #: src/components/routes/organizer/Reports/index.tsx:40
 msgid "Attendance and check-in rates across all events"
-msgstr "Frekwencja i wskaźniki weryfikacji dla wszystkich wydarzeń"
+msgstr "Frekwencja i wskaźniki odpraw we wszystkich wydarzeniach"
 
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:194
 msgid "attendee"
@@ -2916,7 +2916,7 @@ msgstr "Uczestnicy"
 
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:72
 msgid "attendees checked in"
-msgstr "uczestników zweryfikowanych"
+msgstr "odprawieni uczestnicy"
 
 #: src/components/routes/event/attendees.tsx:164
 msgid "Attendees Exported"
@@ -3091,7 +3091,7 @@ msgstr "Wróć do kodu QR"
 
 #: src/components/routes/organizer/Reports/ReportLayout/index.tsx:44
 msgid "Back to Reports"
-msgstr "Powrót do raportów"
+msgstr "Wróć do raportów"
 
 #: src/ee/box-office/components/layouts/BoxOffice/AttendeeQuestionsStage.tsx:118
 #: src/ee/box-office/components/layouts/BoxOffice/CardTender.tsx:241
@@ -3240,12 +3240,12 @@ msgstr "Płatności"
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:76
 msgctxt "Lineup spreadsheet column"
 msgid "Billing"
-msgstr "Pozycja"
+msgstr "Rozliczenia"
 
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:245
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:249
 msgid "Billing"
-msgstr "Pozycja"
+msgstr "Rozliczenia"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:599
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:336
@@ -3392,7 +3392,7 @@ msgstr "Zaktualizowano kasę"
 
 #: src/components/common/BrandingUpsell/BrandingDesignerSection.tsx:34
 msgid "Branding"
-msgstr "Oznakowanie"
+msgstr "Marka"
 
 #: src/components/modals/DuplicateEventModal/index.tsx:156
 msgid "Branding & emails"
@@ -3571,6 +3571,30 @@ msgstr "Aparat"
 msgid "Camera permission was denied. <0>Request permission</0> again, or grant this page camera access in your browser settings."
 msgstr "Odmówiono dostępu do aparatu. <0>Poproś o zgodę</0> ponownie albo zezwól tej stronie na dostęp do aparatu w ustawieniach przeglądarki."
 
+msgid "Allow camera access in your browser's site settings, then reload the page. If the link opened inside an app (e.g. Telegram or Messenger), open it in Chrome or Safari instead."
+msgstr "Zezwól na dostęp do aparatu w ustawieniach strony w przeglądarce i odśwież stronę. Jeśli link otworzył się w aplikacji (np. Telegram lub Messenger), otwórz go w Chrome lub Safari."
+
+msgid "Camera access was not granted."
+msgstr "Nie przyznano dostępu do aparatu."
+
+msgid "No camera was found on this device."
+msgstr "Nie znaleziono aparatu w tym urządzeniu."
+
+msgid "The browser is blocking camera access for this page."
+msgstr "Przeglądarka blokuje tej stronie dostęp do aparatu."
+
+msgid "The camera is being used by another app."
+msgstr "Aparat jest używany przez inną aplikację."
+
+msgid "The camera requires a secure HTTPS connection."
+msgstr "Aparat wymaga bezpiecznego połączenia HTTPS."
+
+msgid "This browser does not allow camera access."
+msgstr "Ta przeglądarka nie udostępnia dostępu do aparatu."
+
+msgid "Unable to start the camera."
+msgstr "Nie udało się uruchomić aparatu."
+
 #: src/components/routes/admin/Attribution/index.tsx:167
 msgid "Campaign"
 msgstr "Kampania"
@@ -3590,7 +3614,7 @@ msgstr "Może widzieć dane finansowe"
 
 #: src/components/layouts/CheckIn/tabs/SearchTab.tsx:79
 msgid "Can't check in"
-msgstr "Nie można zweryfikować"
+msgstr "Nie można odprawić"
 
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:133
 msgid "Can't import"
@@ -3744,7 +3768,7 @@ msgstr "Anuluj usunięcie konta, aby wprowadzić zmiany."
 
 #: src/components/modals/CancelOrderModal/index.tsx:66
 msgid "Canceling will cancel all attendees associated with this order, and release the tickets back into the available pool."
-msgstr "Anulowanie zamówienia spowoduje unieważnienie wszystkich uczestników przypisanych do tego zamówienia, a bilety zostaną przywrócone do puli dostępnych."
+msgstr "Anulowanie zamówienia spowoduje anulowanie wszystkich uczestników przypisanych do tego zamówienia, a bilety zostaną przywrócone do puli dostępnych."
 
 #: src/components/common/AttendeeStatusBadge/index.tsx:28
 #: src/components/common/AttendeeTable/index.tsx:286
@@ -3875,7 +3899,7 @@ msgstr "Wpłacona gotówka"
 
 #: src/components/modals/CreateProductCategoryModal/index.tsx:52
 msgid "Categories allow you to group products together. For example, you might have a category for \"Tickets\" and another for \"Merchandise\"."
-msgstr "Kategorie umożliwiają grupowanie produktów. Na przykład, możesz utworzyć kategorię \"Bilety\" oarz osobną na \"Gadżety\"."
+msgstr "Kategorie umożliwiają grupowanie produktów. Na przykład możesz utworzyć kategorię \"Bilety\" oraz osobną na \"Gadżety\"."
 
 #: src/components/forms/ProductForm/index.tsx:274
 msgid "Categories help you organize your products. This title will be displayed on the public event page."
@@ -3883,7 +3907,7 @@ msgstr "Kategorie pomagają organizować Twoje produkty. Ten tytuł będzie wyś
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:104
 msgid "Categories reordered successfully."
-msgstr "Kategorie zostały pomyślnie przeorganizowane."
+msgstr "Pomyślnie zmieniono kolejność kategorii."
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:178
 #: src/components/modals/CreateEventModal/index.tsx:449
@@ -4004,11 +4028,11 @@ msgstr "Zmiany zapisane"
 
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:28
 msgid "Charge"
-msgstr "Pobierz"
+msgstr "Obciąż"
 
 #: src/ee/box-office/components/layouts/BoxOffice/CartPanel.tsx:172
 msgid "Charge {0}"
-msgstr "Pobierz {0}"
+msgstr "Obciąż {0}"
 
 #: src/components/forms/TaxAndFeeForm/index.tsx:99
 msgid "Charged as a percentage of each product's price."
@@ -4020,7 +4044,7 @@ msgstr "Naliczana za każdy produkt, w walucie wydarzenia."
 
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:399
 msgid "Charges"
-msgstr "Płatności"
+msgstr "Opłaty"
 
 #: src/constants/eventCategories.ts:24
 msgid "Charity"
@@ -4037,15 +4061,15 @@ msgstr "Zajrzyj wkrótce, aby zobaczyć nowe terminy."
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:307
 #: src/components/layouts/CheckIn/tabs/SearchTab.tsx:82
 msgid "Check in"
-msgstr "Zamelduj"
+msgstr "Odpraw"
 
 #: src/components/common/CheckIn/CheckInOptionsModal.tsx:28
 msgid "Check in {0} {1}"
-msgstr "Zweryfikuj {0} {1}"
+msgstr "Odpraw {0} {1}"
 
 #: src/components/common/CheckIn/CheckInOptionsModal.tsx:50
 msgid "Check in and mark order as paid"
-msgstr "Zweryfikuj i oznacz zamówienie jako opłacone"
+msgstr "Odpraw i oznacz zamówienie jako opłacone"
 
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:103
 msgid "Check in now"
@@ -4053,7 +4077,7 @@ msgstr "Odpraw teraz"
 
 #: src/components/common/CheckIn/CheckInOptionsModal.tsx:41
 msgid "Check in only"
-msgstr "Tylko weryfikacja"
+msgstr "Tylko odprawa"
 
 #: src/ee/licensing/licenceNotice.ts:68
 msgid "Check key"
@@ -4062,7 +4086,7 @@ msgstr "Sprawdź klucz"
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:307
 #: src/components/layouts/CheckIn/tabs/SearchTab.tsx:81
 msgid "Check out"
-msgstr "Wymelduj"
+msgstr "Cofnij odprawę"
 
 #: src/components/layouts/EventHomepage/EventIntro.tsx:61
 #: src/components/layouts/EventHomepage/EventIntro.tsx:62
@@ -4071,7 +4095,7 @@ msgstr "Zobacz to wydarzenie: {0}"
 
 #: src/components/layouts/Checkout/index.tsx:428
 msgid "Check out this event!"
-msgstr "Sprawdź to wydarzenie!"
+msgstr "Zobacz to wydarzenie!"
 
 #: src/components/common/ReportTable/index.tsx:251
 #: src/components/routes/settings/TaxesAndFees/index.tsx:85
@@ -4099,28 +4123,28 @@ msgstr "Sprawdź swoje imię i nazwisko, a utworzymy Twoje konto."
 
 #: src/components/layouts/CheckIn/index.tsx:167
 msgid "Check-in"
-msgstr "Weryfikacja"
+msgstr "Odprawa"
 
 #: src/components/modals/ManageAttendeeModal/index.tsx:155
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:64
 msgid "Check-In"
-msgstr "Weryfikacja"
+msgstr "Odprawa"
 
 #: src/components/forms/WebhookForm/index.tsx:121
 msgid "Check-in Created"
-msgstr "Weryfikacja utworzona"
+msgstr "Utworzono odprawę"
 
 #: src/components/forms/WebhookForm/index.tsx:127
 msgid "Check-in Deleted"
-msgstr "Weryfikacja usunięta"
+msgstr "Usunięto odprawę"
 
 #: src/hooks/useCheckInController.tsx:158
 msgid "Check-in for {0} was undone"
-msgstr "Cofnięto weryfikację dla {0}"
+msgstr "Cofnięto odprawę: {0}"
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:223
 msgid "Check-in history"
-msgstr "Historia weryfikacji"
+msgstr "Historia odpraw"
 
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/ScanTab.tsx:31
 msgid "Check-in is not available"
@@ -4132,86 +4156,86 @@ msgstr "Lista odpraw"
 
 #: src/components/common/CheckInListTable/index.tsx:69
 msgid "Check-In List"
-msgstr "Lista weryfikacyjna"
+msgstr "Lista odpraw"
 
 #: src/components/modals/CheckInListSuccessModal/index.tsx:20
 msgid "Check-In List Created"
-msgstr "Lista weryfikacyjna utworzona"
+msgstr "Utworzono listę odpraw"
 
 #: src/components/common/CheckInListList/index.tsx:34
 #: src/components/common/CheckInListTable/index.tsx:56
 msgid "Check-In List deleted successfully"
-msgstr "Lista weryfikacyjna usunięta pomyślnie"
+msgstr "Lista odpraw została usunięta"
 
 #: src/components/layouts/CheckIn/index.tsx:99
 msgid "Check-in list has expired"
-msgstr "Lista weryfikacyjna wygasła"
+msgstr "Lista odpraw wygasła"
 
 #: src/components/layouts/CheckIn/index.tsx:201
 msgid "Check-in list info"
-msgstr "Informacje o liście weryfikacyjnej"
+msgstr "Informacje o liście odpraw"
 
 #: src/components/layouts/CheckIn/index.tsx:138
 msgid "Check-in list is not active"
-msgstr "Lista weryfikacyjna nie jest aktywna"
+msgstr "Lista odpraw nie jest aktywna"
 
 #: src/components/layouts/CheckIn/index.tsx:84
 msgid "Check-in list not found"
-msgstr "Lista weryfikacyjna nie znaleziona"
+msgstr "Nie znaleziono listy odpraw"
 
 #: src/components/modals/DuplicateEventModal/index.tsx:137
 msgid "Check-in lists"
-msgstr "Listy zameldowań"
+msgstr "Listy odpraw"
 
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:51
 msgid "Check-in Lists"
-msgstr "Listy weryfikacyjne"
+msgstr "Listy odpraw"
 
 #: src/components/layouts/Event/index.tsx:151
 #: src/components/routes/event/CheckInLists/index.tsx:38
 msgid "Check-In Lists"
-msgstr "Listy weryfikacyjne"
+msgstr "Listy odpraw"
 
 #: src/components/layouts/CheckIn/index.tsx:260
 msgid "Check-in navigation"
-msgstr "Nawigacja weryfikacji"
+msgstr "Nawigacja odprawy"
 
 #: src/components/layouts/CheckIn/index.tsx:185
 msgid "Check-in progress"
-msgstr "Postęp weryfikacji"
+msgstr "Postęp odpraw"
 
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:45
 msgid "Check-in Rate"
-msgstr "Frekwencja"
+msgstr "Wskaźnik odpraw"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:222
 msgid "Check-in staff are told the order is unpaid and can mark it as paid at the door. When this is off, guests from unpaid orders can't be checked in."
-msgstr "Obsługa wejścia widzi, że zamówienie jest nieopłacone, i może oznaczyć je jako opłacone przy wejściu. Gdy to jest wyłączone, goście z nieopłaconych zamówień nie mogą się zameldować."
+msgstr "Obsługa wejścia widzi, że zamówienie jest nieopłacone, i może oznaczyć je jako opłacone przy wejściu. Gdy to wyłączysz, gości z nieopłaconych zamówień nie można odprawić."
 
 #: src/components/common/AttendeeTable/index.tsx:298
 #: src/components/common/CheckInStatusModal/index.tsx:36
 #: src/components/common/CheckInStatusModal/index.tsx:140
 msgid "Check-In Status"
-msgstr "Status weryfikacji"
+msgstr "Status odprawy"
 
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:58
 #: src/components/routes/organizer/Reports/index.tsx:39
 msgid "Check-in Summary"
-msgstr "Podsumowanie weryfikacji"
+msgstr "Podsumowanie odpraw"
 
 #: src/components/common/CheckInListList/index.tsx:162
 #: src/components/common/CheckInListTable/index.tsx:41
 msgid "Check-In URL copied to clipboard"
-msgstr "Link do weryfikacji został skopiowany do schowka"
+msgstr "Link do odprawy został skopiowany do schowka"
 
 #: src/components/common/CheckInListTable/index.tsx:139
 #: src/components/modals/ManageAttendeeModal/index.tsx:184
 msgid "Check-Ins"
-msgstr "Weryfikacje"
+msgstr "Odprawy"
 
 #: src/components/forms/QuestionForm/questionTypes.ts:26
 msgid "Checkboxes"
-msgstr "Wielokrotny wybór"
+msgstr "Pola wyboru"
 
 #: src/components/routes/admin/SpamEvents/index.tsx:169
 msgid "Checked"
@@ -4222,14 +4246,14 @@ msgstr "Sprawdzono"
 #: src/components/layouts/CheckIn/tabs/SearchTab.tsx:151
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:89
 msgid "Checked in"
-msgstr "Zweryfikowany"
+msgstr "Odprawiony"
 
 #: src/components/common/AttendeeTable/index.tsx:313
 #: src/components/common/CheckInStatusModal/index.tsx:116
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:95
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:40
 msgid "Checked In"
-msgstr "Zweryfikowany"
+msgstr "Odprawiony"
 
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:41
 msgid "Checked in ({checkedInCount}/{attendeeCount})"
@@ -4478,7 +4502,7 @@ msgstr "Wybierz swoje miejsca"
 
 #: src/components/common/CapacityHelp/index.tsx:53
 msgid "Circle"
-msgstr "Amfiteatr"
+msgstr "Koło"
 
 #: src/components/common/CheckoutQuestion/index.tsx:205
 #: src/components/common/LocationPicker/index.tsx:249
@@ -4556,7 +4580,7 @@ msgstr "Kliknij, aby umieścić etykietę, a następnie edytuj jej tekst po praw
 
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:66
 msgid "Click to place a table. Change its chairs and shape on the right."
-msgstr "Kliknij, aby umieścić stół. Zmień jego krzesła i kształt po prawej."
+msgstr "Kliknij, aby umieścić stół. Zmień liczbę krzeseł i kształt po prawej."
 
 #: src/components/routes/event/OccurrencesTab/index.tsx:358
 msgid "Click to reopen for new sales"
@@ -4675,7 +4699,7 @@ msgstr "Zbieraj dane uczestników dla każdego zakupionego biletu."
 
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:159
 msgid "Collect checkout questions"
-msgstr "Zbieraj pytania z zamówienia"
+msgstr "Zbieraj pytania zadawane przy płatności"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:152
 msgid "Color"
@@ -4799,7 +4823,7 @@ msgstr "Zrealizowane zamówienia"
 
 #: src/components/common/StatsCharts/index.tsx:54
 msgid "Completed Orders"
-msgstr "Zrealizaowane zamówienia"
+msgstr "Zrealizowane zamówienia"
 
 #: src/components/routes/event/messages.tsx:241
 #: src/components/routes/event/messages.tsx:288
@@ -4876,7 +4900,7 @@ msgstr "Potwierdź"
 
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:128
 msgid "Confirm comp"
-msgstr "Potwierdź bezpłatnie"
+msgstr "Potwierdź wejściówkę"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:543
 #: src/components/routes/product-widget/CollectInformation/index.tsx:544
@@ -4989,7 +5013,7 @@ msgstr "Połącz Stripe, aby włączyć edycję szablonów e-mail"
 
 #: src/components/modals/SendMessageModal/index.tsx:293
 msgid "Connect Stripe to enable messaging"
-msgstr "Połącz Stripe, aby włączyć wiadomości"
+msgstr "Połącz Stripe, aby włączyć wysyłanie wiadomości"
 
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:464
 msgid "Connect Stripe to receive ticket payments directly to your bank account."
@@ -5036,7 +5060,7 @@ msgstr "Szczegóły połączenia"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:124
 msgid "Connection details are required for online dates"
-msgstr "Dla terminów online dane dostępowe są wymagane"
+msgstr "Szczegóły połączenia są wymagane dla terminów online"
 
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:41
 msgid "Connection details are required for online events"
@@ -5202,7 +5226,7 @@ msgstr "Skopiowane"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:721
 msgid "Copied from above"
-msgstr "Skopiowane z góry"
+msgstr "Skopiowane z powyższego"
 
 #: src/components/common/PromoCodeTable/index.tsx:117
 msgid "copied to clipboard"
@@ -5262,12 +5286,12 @@ msgstr "Kopiuj link do kasy"
 #: src/components/routes/event/CheckInLists/index.tsx:60
 #: src/components/routes/event/CheckInLists/index.tsx:65
 msgid "Copy check-in link"
-msgstr "Kopiuj link check-in"
+msgstr "Kopiuj link do odprawy"
 
 #: src/components/common/CheckInListList/index.tsx:156
 #: src/components/common/CheckInListTable/index.tsx:209
 msgid "Copy Check-In URL"
-msgstr "Skopiuj linka do weryfikacji"
+msgstr "Skopiuj link do odprawy"
 
 #: src/components/common/WidgetEditor/index.tsx:221
 msgid "Copy code"
@@ -5425,7 +5449,7 @@ msgstr "Nie udało się wyeksportować planu dnia. Spróbuj ponownie."
 
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleCalendar.tsx:114
 msgid "Could not move this slot. Please try again."
-msgstr "Nie udało się przenieść tego slotu. Spróbuj ponownie."
+msgstr "Nie udało się przenieść tego przedziału czasowego. Spróbuj ponownie."
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:245
 msgid "Could not prepare the bulk update."
@@ -5458,7 +5482,7 @@ msgstr "Nie udało się zapisać terminu"
 
 #: src/components/routes/event/Lineup/PeopleRail.tsx:64
 msgid "Could not save the new order. Please try again."
-msgstr "Nie udało się zapisać nowej kolejności. Spróbuj ponownie."
+msgstr "Nie udało się zapisać nowego zamówienia. Spróbuj ponownie."
 
 #: src/components/routes/event/Lineup/ProfileImagesField.tsx:104
 msgid "Could not save the photo order. Please try again."
@@ -5466,7 +5490,7 @@ msgstr "Nie udało się zapisać kolejności zdjęć. Spróbuj ponownie."
 
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleCalendar.tsx:132
 msgid "Could not schedule this slot. Please try again."
-msgstr "Nie udało się zaplanować tego slotu. Spróbuj ponownie."
+msgstr "Nie udało się zaplanować tego przedziału czasowego. Spróbuj ponownie."
 
 #: src/components/routes/event/Lineup/LineupPreview.tsx:72
 msgid "Could not update {name}"
@@ -5545,7 +5569,7 @@ msgstr "Obraz okładki"
 
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:148
 msgid "Cover image added"
-msgstr "Dodano obraz w tle"
+msgstr "Dodano zdjęcie okładki"
 
 #: src/components/routes/event/HomepageDesigner/index.tsx:192
 msgid "Cover image will be displayed at the top of your event page"
@@ -5586,7 +5610,7 @@ msgstr "Utwórz listę dla tego terminu"
 
 #: src/components/layouts/CheckIn/index.tsx:126
 msgid "Create a new check-in list for an active session, or contact the organizer if you think this is a mistake."
-msgstr "Utwórz nową listę weryfikacyjną dla aktywnej sesji albo skontaktuj się z organizatorem, jeśli uważasz, że to pomyłka."
+msgstr "Utwórz nową listę odpraw dla aktywnej sesji albo skontaktuj się z organizatorem, jeśli uważasz, że to pomyłka."
 
 #: src/components/routes/auth/AcceptInvitation/index.tsx:251
 msgid "Create a password"
@@ -5694,7 +5718,7 @@ msgstr "Utwórz kategorię"
 #: src/components/modals/CreateCheckInListModal/index.tsx:110
 #: src/components/routes/event/CheckInLists/index.tsx:76
 msgid "Create Check-In List"
-msgstr "Utwórz listę weryfikacyjną"
+msgstr "Utwórz listę odpraw"
 
 #: src/components/routes/admin/Configurations/index.tsx:65
 #: src/components/routes/admin/Configurations/index.tsx:205
@@ -5712,7 +5736,7 @@ msgstr "Utwórz niestandardowy szablon"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:564
 msgid "Create Date"
-msgstr "Utwórz termin"
+msgstr "Data utworzenia"
 
 #: src/components/routes/event/promo-codes.tsx:33
 msgid "Create discounts, access codes for hidden tickets, and special offers."
@@ -6265,7 +6289,7 @@ msgstr "Domyślna lista odpraw"
 
 #: src/components/routes/organizer/Settings/Sections/PlatformFeesSettings/index.tsx:44
 msgid "Default Fee Handling"
-msgstr "Domyślne obsługiwanie opłat"
+msgstr "Domyślna obsługa opłat"
 
 #: src/components/common/EmailTemplateSettings/EmailTemplateSettingsBase.tsx:226
 msgid "Default template will be used"
@@ -6326,7 +6350,7 @@ msgstr "Usunąć {profileName} wszędzie? Osoba zostanie usunięta z każdego li
 
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:56
 msgid "Delete {spaceName}? Time slots on it stay on the schedule without a stage."
-msgstr "Usunąć {spaceName}? Przypisane sloty pozostaną w harmonogramie bez sceny."
+msgstr "Usunąć {spaceName}? Przypisane do niego przedziały czasowe pozostaną w harmonogramie bez sceny."
 
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:439
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:477
@@ -6366,7 +6390,7 @@ msgstr "Usuń kategorię"
 #: src/components/common/CheckInListList/index.tsx:179
 #: src/components/common/CheckInListTable/index.tsx:228
 msgid "Delete Check-In List"
-msgstr "Usuń listę weryfikacyjną"
+msgstr "Usuń listę odpraw"
 
 #: src/components/common/PromoCodeTable/index.tsx:199
 msgid "Delete code"
@@ -6548,7 +6572,7 @@ msgstr "Dodano opis i miejsce"
 
 #: src/components/forms/CheckInListForm/index.tsx:144
 msgid "Description for check-in staff"
-msgstr "Opis dla personelu weryfikującego"
+msgstr "Opis dla obsługi odprawy"
 
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:167
 msgid "Description for staff"
@@ -6625,7 +6649,7 @@ msgstr "Wyłączone"
 
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:27
 msgid "Disabling this capacity will track sales but not stop them when the limit is reached"
-msgstr "Wyłączenie tej pojemności będzie śledzić sprzedaż, ale nie zatrzyma jej po osiągnięciu limitu"
+msgstr "Po wyłączeniu tej pojemności sprzedaż będzie śledzona, ale nie zostanie zatrzymana po osiągnięciu limitu"
 
 #: src/components/common/DesignerShell/index.tsx:160
 #: src/components/common/SettingsPage/index.tsx:131
@@ -6788,7 +6812,7 @@ msgstr "Instrukcje dla obsługi wejścia"
 
 #: src/components/routes/event/CheckInLists/index.tsx:42
 msgid "Door staff open the check-in link on any device — no account needed. Treat the link like a shared password. Add more check-in lists to split entry by entrance, date, or ticket type."
-msgstr "Obsługa wejścia otwiera link check-in na dowolnym urządzeniu — konto nie jest potrzebne. Traktuj link jak wspólne hasło. Dodaj kolejne listy check-in, aby podzielić wejście według bramy, daty lub rodzaju biletu."
+msgstr "Obsługa wejścia otwiera link do odprawy na dowolnym urządzeniu — konto nie jest potrzebne. Traktuj link jak wspólne hasło. Dodaj kolejne listy odpraw, aby podzielić odprawy według wejścia, daty lub rodzaju biletu."
 
 #: src/ee/box-office/components/routes/event/BoxOffices/index.tsx:56
 msgid "Door staff sign in with the box office link and a PIN — no account needed. Treat the two like a shared password, and reset the PIN if it gets out. Add more box offices to split sales by entrance, date, or product."
@@ -6851,7 +6875,7 @@ msgstr "Wersja robocza"
 
 #: src/components/routes/admin/LifecycleEmails/lifecycleEmailLabels.ts:19
 msgid "Draft event not published"
-msgstr "Wydarzenie robocze nieopublikowane"
+msgstr "Wydarzenie w wersji roboczej — nieopublikowane"
 
 #: src/components/common/WidgetEditor/installGuides.ts:49
 msgid "Drag a Code Embed element onto the page where the widget should appear."
@@ -7064,7 +7088,7 @@ msgstr "Każdy produkt"
 
 #: src/components/routes/event/Questions/AttendeeDetailsSetting.tsx:18
 msgid "Each ticket is issued to its own attendee, so it reaches the right person and can be checked in individually."
-msgstr "Każdy bilet jest wystawiany na swojego uczestnika, trafia do właściwej osoby i można go zameldować osobno."
+msgstr "Każdy bilet jest wystawiany na swojego uczestnika, trafia do właściwej osoby i można go odprawić osobno."
 
 #: src/ee/seating/components/routes/event/Seating/BandProductsCard.tsx:89
 msgid "Each ticket keeps the price set on the ticket itself — only change it here if a band should cost more or less."
@@ -7081,7 +7105,7 @@ msgstr "Wcześniej"
 #: src/components/common/CapacityHelp/index.tsx:41
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:178
 msgid "Early bird"
-msgstr "Wcześniak"
+msgstr "Early bird"
 
 #: src/components/common/DesignerShell/index.tsx:90
 #: src/components/common/LocationPicker/index.tsx:197
@@ -7160,7 +7184,7 @@ msgstr "Edytuj kategorię"
 #: src/components/common/CheckInListTable/index.tsx:200
 #: src/components/modals/EditCheckInListModal/index.tsx:77
 msgid "Edit Check-In List"
-msgstr "Edytuj listę weryfikacyjną"
+msgstr "Edytuj listę odpraw"
 
 #: src/components/common/PromoCodeTable/index.tsx:182
 msgid "Edit Code"
@@ -7308,7 +7332,7 @@ msgstr "Niepowodzenia kwalifikacji"
 
 #: src/components/common/CheckInStatusModal/index.tsx:168
 msgid "Eligible Check-In Lists"
-msgstr "Kwalifikujące się listy weryfikacyjne"
+msgstr "Dostępne listy odpraw"
 
 #: src/components/common/OrderDetails/index.tsx:34
 #: src/components/forms/AffiliateForm/index.tsx:89
@@ -7338,7 +7362,7 @@ msgstr "Ustawienia e-mail i powiadomień"
 
 #: src/components/layouts/AuthLayout/AuthShell.tsx:19
 msgid "Email & scheduled messages"
-msgstr "E-maile i wiadomości zaplanowane"
+msgstr "E-maile i zaplanowane wiadomości"
 
 #: src/components/routes/event/Settings/index.tsx:88
 msgid "Email & Templates"
@@ -7460,7 +7484,7 @@ msgstr "E-mail do wysłania biletów"
 
 #: src/components/layouts/OrganizerLayout/index.tsx:323
 msgid "Email Verification Required"
-msgstr "Wymagane jest weryfikacja e-mail"
+msgstr "Wymagana weryfikacja e-mail"
 
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:160
 msgid "Email verified"
@@ -7571,7 +7595,7 @@ msgstr "Godzina zakończenia"
 
 #: src/components/routes/welcome/index.tsx:446
 msgid "End time (optional)"
-msgstr "Czas zakończenia (opcjonalny)"
+msgstr "Godzina zakończenia (opcjonalnie)"
 
 #: src/components/common/EventCard/index.tsx:93
 #: src/components/common/EventsDashboardStatusButtons/index.tsx:26
@@ -7661,7 +7685,7 @@ msgstr "Wprowadź adres ręcznie"
 
 #: src/components/forms/AffiliateForm/index.tsx:91
 msgid "Enter affiliate email (optional)"
-msgstr "Wprowadź e-mail partnera (opcjonalne)"
+msgstr "Wprowadź e-mail partnera (opcjonalnie)"
 
 #: src/components/forms/AffiliateForm/index.tsx:83
 msgid "Enter affiliate name"
@@ -7758,7 +7782,7 @@ msgstr "Wpisz swoją domenę Google Workspace, np. example.com."
 
 #: src/components/common/ContactOrganizerModal/index.tsx:77
 msgid "Enter your name"
-msgstr "Wprowadź swoje imię"
+msgstr "Wpisz swoje imię i nazwisko"
 
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:127
 msgid "Enter your password to start setting up two-factor authentication."
@@ -8127,11 +8151,11 @@ msgstr "Każde wydarzenie ma kasę"
 
 #: src/components/routes/event/CheckInLists/index.tsx:41
 msgid "Every event has a check-in list"
-msgstr "Każde wydarzenie ma listę check-in"
+msgstr "Każde wydarzenie ma listę odpraw"
 
 #: src/components/common/TeamAccessFields/index.tsx:113
 msgid "Every organizer and event, including new ones."
-msgstr "Wszyscy organizatorzy i wydarzenia, także nowe."
+msgstr "Wszyscy organizatorzy i wszystkie wydarzenia, także nowe."
 
 #: src/components/routes/settings/Security/index.tsx:97
 msgid "Every trusted device will need a code at its next sign-in. Continue?"
@@ -8329,7 +8353,7 @@ msgstr "Nie powiodło się"
 #: src/components/routes/admin/FailedJobs/index.tsx:165
 #: src/components/routes/admin/FailedJobs/index.tsx:261
 msgid "Failed At"
-msgstr "Nie powiodło się o"
+msgstr "Czas niepowodzenia"
 
 #: src/components/routes/admin/Dashboard/index.tsx:127
 msgid "Failed jobs"
@@ -8501,7 +8525,7 @@ msgstr "Nie udało się wczytać kasy"
 
 #: src/components/modals/EditCheckInListModal/index.tsx:87
 msgid "Failed to load Check-In List"
-msgstr "Nie udało się załadować listy weryfikacyjnej"
+msgstr "Nie udało się wczytać listy odpraw"
 
 #: src/components/modals/MessageRecipientsModal/index.tsx:53
 msgid "Failed to load recipients"
@@ -8605,11 +8629,11 @@ msgstr "Nie udało się rozpocząć zadania eksportu"
 #: src/components/routes/admin/Events/index.tsx:68
 #: src/hooks/useImpersonateUser.ts:24
 msgid "Failed to start impersonation. Please try again."
-msgstr "Nie udało się rozpocząć personifikacji. Spróbuj ponownie."
+msgstr "Nie udało się rozpocząć podszywania się. Spróbuj ponownie."
 
 #: src/components/common/ImpersonationBanner/index.tsx:29
 msgid "Failed to stop impersonation. Please try again."
-msgstr "Nie udało się zatrzymać personifikacji. Spróbuj ponownie."
+msgstr "Nie udało się zatrzymać podszywania się. Spróbuj ponownie."
 
 #: src/components/routes/admin/Accounts/AccountDetail/SuspendAccountModal.tsx:29
 msgid "Failed to suspend account"
@@ -9263,7 +9287,7 @@ msgstr "Zacznij"
 #: src/components/common/WidgetEditor/WidgetPreview.tsx:175
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:57
 msgid "Get tickets"
-msgstr "Kup bilety"
+msgstr "Zdobądź bilety"
 
 #: src/components/layouts/EventHomepage/index.tsx:144
 #: src/components/routes/event/HomepageDesigner/index.tsx:230
@@ -9467,7 +9491,7 @@ msgstr "Masz kod promocyjny?"
 
 #: src/ee/seating/components/lib/templates.ts:129
 msgid "Head"
-msgstr "Stół prezydialny"
+msgstr "Stół główny"
 
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/index.tsx:351
 msgid "Heading"
@@ -9701,7 +9725,7 @@ msgstr "Ukryj datę"
 
 #: src/components/forms/ProductCategoryForm/index.tsx:37
 msgid "Hide this category?"
-msgstr "Ukryj"
+msgstr "Ukryć tę kategorię?"
 
 #: src/components/forms/ProductForm/index.tsx:622
 msgid "Hide this product from customers"
@@ -9738,7 +9762,7 @@ msgstr "Wyróżniony"
 
 #: src/components/forms/ProductForm/index.tsx:588
 msgid "Highlighted products will have a different background color to make them stand out on the event page."
-msgstr "Wyróżnione produkty będą miały inny kolor tła w celu wyróżnienia na tle innych produktów."
+msgstr "Wyróżnione produkty będą miały inny kolor tła, aby wyróżniały się na stronie wydarzenia."
 
 #: src/constants/eventCategories.ts:18
 msgid "Hobbies"
@@ -9750,7 +9774,7 @@ msgstr "Wstrzymaj {0} miejsc"
 
 #: src/ee/seating/components/routes/event/SeatingSales/index.tsx:209
 msgid "Hold back {0} seats on {dateCount} dates"
-msgstr "Wstrzymaj {0} miejsc w {dateCount} datach"
+msgstr "Wstrzymaj {0} miejsc w {dateCount} terminach"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:241
 msgid "Hold places for"
@@ -9852,7 +9876,7 @@ msgstr "Jak zapłacić"
 
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:449
 msgid "How VAT is applied to the platform fees we charge you."
-msgstr "Jak naliczamy VAT do opłat platformy, którymi Cię obciążamy."
+msgstr "Jak naliczamy VAT od opłat platformy, którymi Cię obciążamy."
 
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:70
 msgid "How would you like to start?"
@@ -9888,7 +9912,7 @@ msgstr "Potwierdzam moje obowiązki jako administrator danych"
 
 #: src/components/routes/event/Questions/questionTemplates.ts:76
 msgid "I agree to follow the event code of conduct"
-msgstr "Zgadzam się przestrzegać kodeksu postępowania wydarzenia"
+msgstr "Zgadzam się na przestrzeganie kodeksu postępowania wydarzenia"
 
 #: src/components/modals/JoinWaitlistModal/index.tsx:196
 msgid "I agree to receive email notifications related to this event"
@@ -10091,7 +10115,7 @@ msgstr "Uwzględnij"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:210
 msgid "Include a Past events tab"
-msgstr "Dodaj kartę z minionymi wydarzeniami"
+msgstr "Dodaj zakładkę z minionymi wydarzeniami"
 
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:167
 msgid "Include connection details for your online event. These details will be shown on the order summary page and attendee ticket page."
@@ -10657,7 +10681,7 @@ msgstr "Później"
 
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:152
 msgid "Latest check-ins"
-msgstr "Ostatnie weryfikacje"
+msgstr "Ostatnie odprawy"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:163
 #: src/components/layouts/EventHomepage/Lineup/ScheduleTimeline.tsx:101
@@ -10671,7 +10695,7 @@ msgstr "Wyjdź"
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1116
 msgid "Leave “from” as today to start right away."
-msgstr "Pozostaw „Od” jako dziś, aby zacząć od razu."
+msgstr "Pozostaw „Od” na dziś, aby zacząć od razu."
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:283
 msgid "Leave blank to use the default word \"Invoice\""
@@ -10691,7 +10715,7 @@ msgstr "Zostaw puste, aby nie ustawiać limitu"
 
 #: src/components/forms/CheckInListForm/index.tsx:132
 msgid "Leave empty to apply this check-in list to all occurrences"
-msgstr "Zostaw puste, aby ta lista weryfikacyjna obejmowała wszystkie terminy"
+msgstr "Zostaw puste, aby ta lista odpraw obejmowała wszystkie terminy"
 
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:123
 msgid "Leave empty to let staff pick the date when they start selling"
@@ -10749,7 +10773,7 @@ msgstr "Pozwól kupującym zgłaszać, że zapłacili"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:221
 msgid "Let guests from unpaid orders check in"
-msgstr "Pozwól gościom z nieopłaconych zamówień się zameldować"
+msgstr "Pozwól odprawiać gości z nieopłaconych zamówień"
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:232
 msgid "Let someone else pay for an order"
@@ -10943,7 +10967,7 @@ msgstr "Na żywo"
 
 #: src/components/routes/admin/Dashboard/index.tsx:357
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
-msgstr "Aktywne terminy rozpoczynające się w ciągu najbliższych 7 dni, od największych. Spodziewaj się odpraw i ruchu na stronach w ich okolicy."
+msgstr "Aktywne terminy rozpoczynające się w ciągu najbliższych 7 dni, od największych. Spodziewaj się wzmożonych odpraw i ruchu na stronach w tym czasie."
 
 #: src/components/routes/admin/LifecycleEmails/lifecycleEmailLabels.ts:25
 msgid "Live event with no sales"
@@ -10992,7 +11016,7 @@ msgstr "Ładowanie tokenów..."
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:144
 msgid "Loading webhook logs..."
-msgstr "Ładowanie logów webhook..."
+msgstr "Wczytywanie logów webhooków..."
 
 #: src/components/routes/event/Webhooks/index.tsx:23
 #: src/components/routes/organizer/Webhooks/index.tsx:24
@@ -11092,7 +11116,7 @@ msgstr "Znajdź moje bilety"
 
 #: src/components/routes/auth/Login/TwoFactorChallenge.tsx:150
 msgid "Lost access?"
-msgstr "Utracono dostęp?"
+msgstr "Straciłeś dostęp?"
 
 #: src/components/routes/settings/Security/index.tsx:200
 msgid "Lost your phone or switching apps? Turn it off, then on again to connect a new authenticator."
@@ -11226,7 +11250,7 @@ msgstr "Zarządzaj biletami"
 
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:72
 msgid "Manage your event's waitlist, view stats, and offer tickets to attendees."
-msgstr "Zarządzaj listą rezerwową wydarzenia, sprawdzaj statystyki i proponuj bilety oczekującym."
+msgstr "Zarządzaj listą oczekujących na wydarzenie, sprawdzaj statystyki i proponuj bilety oczekującym."
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:108
 msgid "Manual offer"
@@ -11435,7 +11459,7 @@ msgstr "Bar na antresoli"
 
 #: src/ee/seating/components/lib/templates.ts:155
 msgid "Mezzanine standing"
-msgstr "Antresola stojąca"
+msgstr "Antresola – miejsca stojące"
 
 #: src/components/forms/ProductForm/ledgerSummaries.ts:115
 msgid "Min {min} per order"
@@ -11466,7 +11490,7 @@ msgstr "Różne"
 
 #: src/components/routes/event/Settings/Sections/MiscSettings/index.tsx:70
 msgid "Miscellaneous Settings"
-msgstr "Inne"
+msgstr "Pozostałe ustawienia"
 
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:234
 msgid "Missing"
@@ -11976,7 +12000,7 @@ msgstr "Brak zarchiwizowanych wydarzeń do wyświetlenia."
 
 #: src/components/routes/event/Questions/QuestionsBuilder.tsx:232
 msgid "No attendee questions yet"
-msgstr "Brak pytań dla uczestników jeszcze"
+msgstr "Brak jeszcze pytań dla uczestników"
 
 #: src/components/common/AttendeeList/index.tsx:23
 msgid "No attendees found for this order."
@@ -12046,15 +12070,15 @@ msgstr "Brak zmian"
 #: src/components/common/CheckInListList/index.tsx:45
 #: src/components/common/CheckInListTable/index.tsx:282
 msgid "No Check-In Lists"
-msgstr "Brak list weryfikacyjnych"
+msgstr "Brak list odpraw"
 
 #: src/components/common/CheckInStatusModal/index.tsx:160
 msgid "No check-in lists available for this event."
-msgstr "Brak dostępnych list weryfikacyjnych dla tego wydarzenia."
+msgstr "Brak list odpraw dla tego wydarzenia."
 
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:155
 msgid "No check-ins yet"
-msgstr "Nie ma jeszcze weryfikacji"
+msgstr "Brak odpraw"
 
 #: src/components/routes/admin/Dashboard/index.tsx:203
 msgid "No commission collected in the last 30 days"
@@ -12185,7 +12209,7 @@ msgstr "Brak wydarzeń do wyświetlenia"
 
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:400
 msgid "No events yet"
-msgstr "Brak wydarzeń jeszcze"
+msgstr "Nie ma jeszcze wydarzeń"
 
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:276
 msgid "No expiration"
@@ -12306,7 +12330,7 @@ msgstr "Brak zamówień do wyświetlenia"
 
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:371
 msgid "No orders yet"
-msgstr "Brak zamówień jeszcze"
+msgstr "Nie ma jeszcze zamówień"
 
 #: src/components/common/OccurrenceAttendeesAndOrders/index.tsx:92
 msgid "No orders yet for this date."
@@ -12423,7 +12447,7 @@ msgstr "Brak odpowiedzi"
 #: src/components/common/OrganizerWebhookTable/index.tsx:147
 #: src/components/common/WebhookTable/index.tsx:147
 msgid "No responses yet"
-msgstr "Brak odpowiedzi jeszcze"
+msgstr "Nie ma jeszcze odpowiedzi"
 
 #: src/components/common/NoResultsSplash/index.tsx:24
 msgid "No results"
@@ -12619,12 +12643,12 @@ msgstr "Niedostępne: masz dostęp tylko do podglądu."
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:122
 #: src/components/modals/ManageAttendeeModal/index.tsx:156
 msgid "Not checked in"
-msgstr "Niezweryfikowany"
+msgstr "Nieodprawiony"
 
 #: src/components/common/AttendeeTable/index.tsx:318
 #: src/components/common/CheckInStatusModal/index.tsx:116
 msgid "Not Checked In"
-msgstr "Niezweryfikowany"
+msgstr "Nieodprawiony"
 
 #: src/components/routes/settings/Security/SignInMethods.tsx:192
 msgid "Not connected"
@@ -12677,7 +12701,7 @@ msgstr "Nie teraz, wyloguj"
 #: src/components/routes/organizer/People/index.tsx:72
 #: src/components/routes/organizer/People/index.tsx:178
 msgid "Not on any event"
-msgstr "Brak w wydarzeniach"
+msgstr "Nieprzypisany do żadnego wydarzenia"
 
 #: src/ee/box-office/components/layouts/BoxOffice/ProductTile.tsx:26
 msgid "Not on sale yet"
@@ -13020,7 +13044,7 @@ msgstr "Raz na zamówienie"
 
 #: src/components/common/NoEventsBlankSlate/index.tsx:19
 msgid "Once you create an event, you'll see it here."
-msgstr "Po utworzeniu wydarzenia, zobaczysz je tutaj."
+msgstr "Po utworzeniu wydarzenia zobaczysz je tutaj."
 
 #: src/components/common/ReportTable/index.tsx:268
 msgid "Once you start collecting data, you'll see it here."
@@ -13121,7 +13145,7 @@ msgstr "Tylko administratorzy konta mogą usuwać lub archiwizować organizator�
 
 #: src/components/common/BrandingUpsell/BrandingUpgradeModal.tsx:35
 msgid "Only account admins can change billing. Ask an admin to upgrade from Settings → Billing."
-msgstr "Tylko administratorzy konta mogą zmieniać płatności. Poproś administratora o zmianę planu w Ustawienia → Płatności."
+msgstr "Tylko administratorzy konta mogą zmieniać rozliczenia. Poproś administratora o zmianę planu w Ustawienia → Rozliczenia."
 
 #: src/components/routes/settings/Account/index.tsx:113
 msgid "Only account admins can change these settings."
@@ -13189,11 +13213,11 @@ msgstr "Tylko te bilety"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:534
 msgid "Only tickets count toward capacity"
-msgstr "Do limitu miejsc liczą się tylko bilety"
+msgstr "Do pojemności liczą się tylko bilety"
 
 #: src/components/common/CapacityHelp/index.tsx:150
 msgid "Only tickets count toward capacity. Products such as merchandise or parking never do."
-msgstr "Tylko bilety liczą się do pojemności. Produkty takie jak gadżety czy parking nigdy."
+msgstr "Tylko bilety liczą się do pojemności. Produkty takie jak gadżety czy parking nigdy się nie liczą."
 
 #: src/components/common/CapacityHelp/index.tsx:68
 msgid "Only tickets count toward capacity. The T-shirt is a product, so its quantity is just stock and never limits the date."
@@ -13240,18 +13264,18 @@ msgstr "Otwórz kasę"
 
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:217
 msgid "Open check-in"
-msgstr "Otwórz weryfikację"
+msgstr "Otwórz odprawę"
 
 #: src/components/common/CheckInListTable/index.tsx:256
 #: src/components/routes/event/CheckInLists/index.tsx:58
 msgid "Open Check-In"
-msgstr "Otwórz weryfikację"
+msgstr "Otwórz odprawę"
 
 #: src/components/common/CheckInListList/index.tsx:167
 #: src/components/common/CheckInListTable/index.tsx:214
 #: src/components/modals/CheckInListSuccessModal/index.tsx:56
 msgid "Open Check-In Page"
-msgstr "Otwórz stronę weryfikacji"
+msgstr "Otwórz stronę odprawy"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:205
 #: src/components/routes/admin/SpamEvents/index.tsx:238
@@ -13263,7 +13287,7 @@ msgstr "Otwórz stronę wydarzenia"
 #: src/components/common/WidgetEditor/ContentFields.tsx:52
 #: src/components/common/WidgetEditor/ContentFields.tsx:240
 msgid "Open homepage designer"
-msgstr "Otwórz projektanta strony głównej"
+msgstr "Otwórz edytor strony głównej"
 
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:217
 msgid "Open occurrence"
@@ -13724,7 +13748,7 @@ msgstr "Inne wydarzenia"
 
 #: src/components/common/CheckInStatusModal/index.tsx:177
 msgid "Other Lists (Ticket Not Included)"
-msgstr "Inne listy (bilet nie włączony)"
+msgstr "Inne listy (bilet niewliczony)"
 
 #: src/ee/sso/components/SingleSignOn/providers.tsx:17
 msgid "Other OIDC provider"
@@ -13983,11 +14007,11 @@ msgstr "Wklejone wiersze"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:215
 msgid "Patrick"
-msgstr "Patryk"
+msgstr "Patrick"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:229
 msgid "patrick@acme.com"
-msgstr "patryk@acme.com"
+msgstr "patrick@acme.com"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:141
 #: src/components/forms/WebhookForm/index.tsx:28
@@ -14021,7 +14045,7 @@ msgstr "Zapłać teraz"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:233
 msgid "Pay using the instructions below. {registrantName} has been emailed the order details, and the organizer will confirm the order once your payment arrives."
-msgstr "Zapłać zgodnie z poniższymi instrukcjami. {registrantName} otrzymał(a) szczegóły zamówienia e-mailem, a organizator potwierdzi zamówienie po otrzymaniu Twojej płatności."
+msgstr "Zapłać zgodnie z poniższymi instrukcjami. Szczegóły zamówienia zostały wysłane e-mailem do {registrantName}, a organizator potwierdzi zamówienie po otrzymaniu Twojej płatności."
 
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:212
 msgid "Pay what you want"
@@ -14180,7 +14204,7 @@ msgstr "Oczekuje na weryfikację"
 #: src/components/layouts/Event/index.tsx:257
 #: src/components/routes/admin/Messages/index.tsx:124
 msgid "Pending Review"
-msgstr "Oczekuje na recenzję"
+msgstr "Oczekuje na weryfikację"
 
 #: src/components/common/EventStatusBadge/index.tsx:31
 msgid "PENDING REVIEW"
@@ -14202,7 +14226,7 @@ msgstr "Osoby ({peopleRowCount})"
 
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:456
 msgid "People are matched by name, so existing profiles are updated rather than duplicated."
-msgstr "Osoby są dopasowywane po nazwie, więc istniejące profile są aktualizowane, a nie duplikowane."
+msgstr "Osoby są dopasowywane po imieniu i nazwisku, więc istniejące profile są aktualizowane, a nie duplikowane."
 
 #: src/ee/sso/components/SingleSignOn/TestSignIn.tsx:142
 msgid "People can only join or be matched to existing accounts when {providerName} marks their email as verified."
@@ -14489,15 +14513,15 @@ msgstr "Sprawdź, czy podane informacje są poprawne"
 
 #: src/components/routes/auth/Login/index.tsx:112
 msgid "Please check your email and password and try again"
-msgstr "Sprawdź swój email i hasło i spróbuj ponownie"
+msgstr "Sprawdź swój e-mail i hasło i spróbuj ponownie"
 
 #: src/components/routes/auth/Register/index.tsx:42
 msgid "Please check your email is valid"
-msgstr "Sprawdź, czy Twój email jest prawidłowy"
+msgstr "Sprawdź, czy Twój e-mail jest prawidłowy"
 
 #: src/components/routes/settings/Profile/index.tsx:149
 msgid "Please check your email to confirm your email address"
-msgstr "Sprawdź swój email, aby potwierdzić adres email"
+msgstr "Sprawdź swój e-mail, aby potwierdzić adres e-mail"
 
 #: src/components/routes/event/OccurrencesTab/rescheduleMessageTemplate.ts:76
 msgid "Please check your ticket for the updated time. Your tickets are still valid — no action is needed unless the new times don't work for you. Reply to this email if you have any questions."
@@ -14518,11 +14542,11 @@ msgstr "Utwórz bilet"
 
 #: src/ee/seating/components/SeatPicker/Basket.tsx:168
 msgid "Please don't leave a single empty seat: {0}"
-msgstr "Proszę nie zostawiać pojedynczego pustego miejsca: {0}"
+msgstr "Nie zostawiaj ani jednego pustego miejsca: {0}"
 
 #: src/components/modals/JoinWaitlistModal/index.tsx:57
 msgid "Please enter a valid email address"
-msgstr "Proszę podać prawidłowy adres e-mail"
+msgstr "Wprowadź prawidłowy adres e-mail"
 
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:49
 msgid "Please enter a valid image URL that points to an image."
@@ -14555,7 +14579,7 @@ msgstr "Proszę o zapłatę {amount} za moją rejestrację na {0}. Dane do płat
 
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:36
 msgid "Please provide an image."
-msgstr "Podaj obraz."
+msgstr "Prześlij obraz."
 
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:65
 msgid "Please restart the checkout process."
@@ -14589,7 +14613,7 @@ msgstr "Spróbuj ponownie."
 
 #: src/components/routes/welcome/index.tsx:126
 msgid "Please wait before requesting another code"
-msgstr "Poczekaj przed żądaniem innego kodu"
+msgstr "Poczekaj, zanim poprosisz o kolejny kod"
 
 #: src/components/routes/event/Affiliates/index.tsx:47
 msgid "Please wait while we prepare your affiliates for export..."
@@ -14744,11 +14768,11 @@ msgstr "Cena za sztukę"
 
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:271
 msgid "Price this date"
-msgstr "Cena w tej dacie"
+msgstr "Cena dla tego terminu"
 
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:269
 msgid "Price Tier"
-msgstr "Próg cenowy"
+msgstr "Poziom cenowy"
 
 #: src/components/forms/ProductForm/index.tsx:352
 msgid "Price Tiers"
@@ -14770,7 +14794,7 @@ msgstr "Drukuj wszystkie bilety"
 
 #: src/ee/seating/components/routes/event/SeatingSales/index.tsx:134
 msgid "Print map"
-msgstr "Drukuj plan"
+msgstr "Drukuj mapę"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:122
 msgid "Print Preview"
@@ -14808,7 +14832,7 @@ msgstr "Polityka prywatności"
 
 #: src/components/modals/RefundOrderModal/index.tsx:160
 msgid "Process Refund"
-msgstr "Przetwórz zwrot"
+msgstr "Zrealizuj zwrot"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:439
 msgid "Processing order"
@@ -14860,7 +14884,7 @@ msgstr "Sprzedaż produktów"
 
 #: src/components/routes/event/Reports/index.tsx:21
 msgid "Product sales, revenue, and tax breakdown"
-msgstr "Raport sprzedaży produktów, przychodów i zestawienie podatków"
+msgstr "Sprzedaż produktów, przychody i zestawienie podatków"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:617
 msgid "Product settings cannot be edited for cancelled dates."
@@ -15012,7 +15036,7 @@ msgstr "Zabezpiecz konto dodatkowym krokiem przy logowaniu. Nawet jeśli ktoś p
 
 #: src/components/modals/LocationEditModal/index.tsx:61
 msgid "Provide at least one address field (venue, street, city, or country)."
-msgstr "Podaj co najmniej jedno pole adresu (miejsce, ulica, miasto lub kraj)."
+msgstr "Podaj co najmniej jedno pole adresu (obiekt, ulica, miasto lub kraj)."
 
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:438
 msgid "Provide the following before Stripe's next review to keep payouts flowing."
@@ -15080,7 +15104,7 @@ msgstr "Kod QR"
 
 #: src/components/layouts/AuthLayout/AuthShell.tsx:15
 msgid "QR code check-in"
-msgstr "Weryfikacja kodem QR"
+msgstr "Odprawa kodem QR"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:170
 #: src/components/modals/ProductPurchasesModal/index.tsx:94
@@ -15097,7 +15121,7 @@ msgstr "Dostępna ilość"
 
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:272
 msgid "Quantity this date"
-msgstr "Ilość w tej dacie"
+msgstr "Ilość dla tego terminu"
 
 #: src/components/forms/QuestionForm/index.tsx:88
 #: src/components/forms/QuestionForm/index.tsx:92
@@ -15157,7 +15181,7 @@ msgstr "Pytania zostały przeorganizowane"
 
 #: src/components/forms/QuestionForm/index.tsx:267
 msgid "Questions with ineligible answers are always required."
-msgstr "Pytania z odpowiedziami niekwalifikującymi są zawsze wymagane."
+msgstr "Pytania z odpowiedziami wykluczającymi są zawsze wymagane."
 
 #: src/components/routes/admin/FailedJobs/index.tsx:164
 #: src/components/routes/admin/FailedJobs/index.tsx:257
@@ -15182,7 +15206,7 @@ msgstr "Stawka"
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:583
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:607
 msgid "Rate limit exceeded. Please try again later."
-msgstr "Przekroczono limit stawki. Spróbuj ponownie później."
+msgstr "Przekroczono limit żądań. Spróbuj ponownie później."
 
 #: src/components/routes/settings/TaxesAndFees/index.tsx:135
 msgid "Rates you can add to products. They're shared by every organizer and event in this account."
@@ -15291,7 +15315,7 @@ msgstr "Ostatni uczestnicy"
 
 #: src/components/layouts/CheckIn/tabs/ScanTab.tsx:106
 msgid "Recent check-ins"
-msgstr "Ostatnie weryfikacje"
+msgstr "Ostatnie odprawy"
 
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:316
 msgid "Recent orders"
@@ -15393,7 +15417,7 @@ msgstr "Ponów"
 #: src/components/modals/ManageOrderModal/index.tsx:179
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:140
 msgid "Reference"
-msgstr "Odniesienie"
+msgstr "Numer referencyjny"
 
 #: src/components/routes/admin/Attribution/index.tsx:88
 msgid "Referral Accounts"
@@ -15503,7 +15527,7 @@ msgstr "Zwolnij {0} miejsc"
 
 #: src/ee/seating/components/routes/event/SeatingSales/index.tsx:218
 msgid "Release {0} seats on {dateCount} dates"
-msgstr "Zwolnij {0} miejsc w {dateCount} datach"
+msgstr "Zwolnij {0} miejsc w {dateCount} terminach"
 
 #: src/components/forms/ProductForm/index.tsx:386
 msgid "Release tiers in order"
@@ -15765,7 +15789,7 @@ msgstr "Powtarzanie"
 
 #: src/components/routes/organizer/Reports/ReportLayout/index.tsx:27
 msgid "Report not found"
-msgstr "Raport nie znaleziony"
+msgstr "Nie znaleziono raportu"
 
 #: src/components/layouts/Event/index.tsx:120
 #: src/components/layouts/OrganizerLayout/index.tsx:112
@@ -15847,16 +15871,16 @@ msgstr "Wyślij ponownie potwierdzenie"
 
 #: src/components/layouts/OrganizerLayout/index.tsx:340
 msgid "Resend Confirmation Email"
-msgstr "Wyślij ponownie email potwierdzenia"
+msgstr "Wyślij ponownie e-mail z potwierdzeniem"
 
 #: src/components/layouts/Event/index.tsx:339
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:162
 msgid "Resend email"
-msgstr "Wyślij ponownie email"
+msgstr "Wyślij ponownie e-mail"
 
 #: src/components/routes/settings/Profile/index.tsx:162
 msgid "Resend email confirmation"
-msgstr "Wyślij ponownie potwierdzenie emaila"
+msgstr "Wyślij ponownie e-mail z potwierdzeniem"
 
 #: src/components/routes/welcome/index.tsx:207
 msgid "Resend in {resendCooldown}s"
@@ -15872,11 +15896,11 @@ msgstr "Wyślij ponownie zaproszenie"
 
 #: src/components/routes/settings/Team/MemberRow.tsx:172
 msgid "Resend invitation to {displayName}"
-msgstr "Wyślij ponownie zaproszenie: {displayName}"
+msgstr "Wyślij ponownie zaproszenie do {displayName}"
 
 #: src/hooks/useOrderActions.tsx:123
 msgid "Resend order email"
-msgstr "Wyślij ponownie email zamówienia"
+msgstr "Wyślij ponownie e-mail z zamówieniem"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:155
 msgid "Resend Ticket"
@@ -15884,7 +15908,7 @@ msgstr "Wyślij ponownie bilet"
 
 #: src/hooks/useAttendeeActions.tsx:109
 msgid "Resend ticket email"
-msgstr "Wyślij ponownie email biletu"
+msgstr "Wyślij ponownie e-mail z biletem"
 
 #: src/components/common/OrdersTable/index.tsx:360
 msgid "Reserved"
@@ -15926,7 +15950,7 @@ msgstr "Zresetuj PIN"
 
 #: src/ee/box-office/hooks/useBoxOfficePin.tsx:24
 msgid "Reset the PIN? Staff who are signed in will be signed out and need the new PIN."
-msgstr "Zresetować PIN? Zalogowani pracownicy zostaną wylogowani i będą potrzebować nowego PIN-u."
+msgstr "Zresetować PIN? Zalogowana obsługa zostanie wylogowana i będzie potrzebować nowego PIN-u."
 
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:38
 msgid "Reset to {0}"
@@ -16003,11 +16027,11 @@ msgstr "Spróbuj ponownie"
 
 #: src/components/routes/admin/FailedJobs/index.tsx:126
 msgid "Retry All"
-msgstr "Spróbuj ponownie wszystkie"
+msgstr "Ponów wszystkie"
 
 #: src/components/routes/admin/FailedJobs/index.tsx:290
 msgid "Retry Job"
-msgstr "Spróbuj ponownie zadanie"
+msgstr "Ponów zadanie"
 
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:52
 #: src/components/routes/product-widget/Payment/PaymentMethods/Stripe/index.tsx:67
@@ -16185,7 +16209,7 @@ msgstr "Plan dnia"
 
 #: src/components/routes/event/Lineup/RunSheetPrint.tsx:62
 msgid "Run sheet · {eventTitle}"
-msgstr "Harmonogram roboczy · {eventTitle}"
+msgstr "Plan dnia · {eventTitle}"
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1073
 msgid "Runs"
@@ -16301,11 +16325,11 @@ msgstr "Sumy sprzedaży zaczynają się od zera"
 
 #: src/components/routes/event/Reports/index.tsx:39
 msgid "Sales, attendance, and check-in breakdown per occurrence"
-msgstr "Podział sprzedaży, frekwencji i weryfikacji według terminu"
+msgstr "Podział sprzedaży, frekwencji i odpraw według terminu"
 
 #: src/ee/box-office/components/layouts/BoxOffice/OccurrenceSwitchSheet.tsx:41
 msgid "Sales, availability and check-in switch to the date you pick."
-msgstr "Sprzedaż, dostępność i odprawa przełączą się na wybraną datę."
+msgstr "Sprzedaż, dostępność i odprawy przełączą się na wybraną datę."
 
 #: src/components/routes/organizer/Reports/index.tsx:28
 msgid "Sales, orders, and performance metrics for all events"
@@ -16321,7 +16345,7 @@ msgstr "Tak jak w wydarzeniu"
 
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:82
 msgid "Same as the event"
-msgstr "Tak jak wydarzenie"
+msgstr "Tak jak w wydarzeniu"
 
 #: src/components/modals/DuplicateEventModal/index.tsx:167
 msgid "Same endpoints and signing secrets"
@@ -16524,7 +16548,7 @@ msgstr "Skanuj"
 
 #: src/components/layouts/CheckIn/tabs/ScanTab.tsx:58
 msgid "Scan a ticket to check in an attendee"
-msgstr "Zeskanuj bilet, aby zweryfikować uczestnika"
+msgstr "Zeskanuj bilet, aby odprawić uczestnika"
 
 #: src/components/routes/event/CheckInLists/index.tsx:36
 msgid "Scan tickets at the door with a phone, tablet, or USB scanner."
@@ -16712,7 +16736,7 @@ msgstr "Szukaj po tytule..."
 
 #: src/components/routes/event/CapacityAssignments/index.tsx:41
 msgid "Search capacity assignments..."
-msgstr "Szukaj przypisania pojemności..."
+msgstr "Szukaj przypisań pojemności..."
 
 #: src/components/common/OccurrenceSelect/index.tsx:120
 msgid "Search dates..."
@@ -16938,7 +16962,7 @@ msgstr "Sekcje"
 
 #: src/components/common/InlineOrderSummary/index.tsx:237
 msgid "Secure Checkout"
-msgstr "Bezpieczne potwierdzenie"
+msgstr "Bezpieczna płatność"
 
 #: src/components/routes/auth/RequiredTwoFactorSetup/index.tsx:43
 msgid "Secure your account"
@@ -17086,7 +17110,7 @@ msgstr "Wybierz czas rozpoczęcia"
 
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:246
 msgid "Select the messaging tier for this account. This controls message limits and link permissions."
-msgstr "Wybierz poziom wiadomości dla tego konta. To kontroluje limity wiadomości i uprawnienia do łączy."
+msgstr "Wybierz poziom wiadomości dla tego konta. Określa on limity wiadomości i uprawnienia do linków."
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:246
 msgid "Select Ticket"
@@ -17163,7 +17187,7 @@ msgstr "Sprzedawaj tylko za gotówkę"
 
 #: src/components/layouts/AuthLayout/AuthShell.tsx:41
 msgid "Sell out your event."
-msgstr "Wyprzedaj swoje wydarzenie."
+msgstr "Rozprzedaj swoje wydarzenie."
 
 #: src/ee/box-office/components/routes/event/BoxOffices/index.tsx:48
 msgid "Sell tickets at the door with cash, comps, or a card reader."
@@ -17254,7 +17278,7 @@ msgstr "Wyślij teraz"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:331
 msgid "Send order confirmation and ticket email"
-msgstr "Wyślij potwierdzenie zamówienia i email biletu"
+msgstr "Wyślij potwierdzenie zamówienia i e-mail z biletem"
 
 #: src/components/routes/event/Webhooks/index.tsx:65
 msgid "Send real-time order and attendee data to your external systems."
@@ -17262,7 +17286,7 @@ msgstr "Wysyłaj w czasie rzeczywistym dane o zamówieniach i uczestnikach do sw
 
 #: src/components/modals/RefundOrderModal/index.tsx:133
 msgid "Send refund notification email"
-msgstr "Wyślij email powiadomienia o zwrocie"
+msgstr "Wyślij e-mail z powiadomieniem o zwrocie"
 
 #: src/components/routes/auth/ForgotPassword/index.tsx:74
 msgid "Send reset link"
@@ -17736,7 +17760,7 @@ msgstr "Wyświetlane na publicznej stronie wydarzenia"
 
 #: src/components/modals/SendMessageModal/index.tsx:355
 msgid "Showing the first {0} — the remaining {1} session(s) will still be targeted when the message is sent."
-msgstr "Pokazujemy pierwsze {0} — pozostałe {1} sesji i tak zostanie objętych wysyłką wiadomości."
+msgstr "Pokazujemy pierwsze {0} — pozostałe sesje ({1}) i tak zostaną uwzględnione przy wysyłce wiadomości."
 
 #: src/components/routes/event/HomepageDesigner/index.tsx:221
 msgid "Shown below the ticket list"
@@ -17760,7 +17784,7 @@ msgstr "Wyświetlana na Twojej stronie publicznej, biletach i w e-mailach."
 
 #: src/components/forms/CheckInListForm/index.tsx:146
 msgid "Shown to staff the first time they open the check-in page."
-msgstr "Pokazywane obsłudze przy pierwszym otwarciu strony weryfikacji."
+msgstr "Pokazywane obsłudze przy pierwszym otwarciu strony odprawy."
 
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:169
 msgid "Shown to staff when they open the box office."
@@ -17768,7 +17792,7 @@ msgstr "Wyświetlane obsłudze po otwarciu kasy."
 
 #: src/components/routes/event/Settings/Sections/HomepageAndCheckoutSettings/index.tsx:102
 msgid "Shown to the customer after they checkout, on the order summary page."
-msgstr "Wyświetlana klientowy na stronie podsumowania zamówienia po jego zrealizowaniu."
+msgstr "Wyświetlana klientowi na stronie podsumowania zamówienia po jego zrealizowaniu."
 
 #: src/components/routes/event/Settings/Sections/HomepageAndCheckoutSettings/index.tsx:92
 msgid "Shown to the customer before they checkout"
@@ -17902,7 +17926,7 @@ msgstr "Zaloguj się hasłem, a następnie połącz {providerName} w ustawieniac
 #: src/components/routes/auth/AcceptInvitation/index.tsx:150
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:291
 msgid "Sign out"
-msgstr "Wyloguj"
+msgstr "Wyloguj się"
 
 #: src/components/routes/auth/AcceptInvitation/index.tsx:140
 msgid "Sign out, then sign in as {0} to accept this invitation."
@@ -18030,7 +18054,7 @@ msgstr "Pomiń 30-dniowy okres karencji. Tej operacji nie można cofnąć."
 
 #: src/components/routes/welcome/index.tsx:558
 msgid "Skip this step"
-msgstr "Pomin to krok"
+msgstr "Pomiń ten krok"
 
 #: src/components/layouts/AppLayout/index.tsx:84
 msgid "Skip to main content"
@@ -18056,7 +18080,7 @@ msgstr "Snapchat"
 
 #: src/constants/eventCategories.ts:16
 msgid "Social"
-msgstr "Społeczność"
+msgstr "Towarzyskie"
 
 #: src/components/routes/organizer/Settings/index.tsx:57
 msgid "Social Links"
@@ -18306,7 +18330,7 @@ msgstr "Duchowość"
 
 #: src/components/forms/CheckInListForm/index.tsx:91
 msgid "Split check-in across days, areas, or ticket types. Share the link with staff — no account needed on their end."
-msgstr "Podziel weryfikację według dni, stref lub typów biletów. Udostępnij link obsłudze — nie potrzebują konta."
+msgstr "Podziel odprawy według dni, stref lub typów biletów. Udostępnij link obsłudze — nie potrzebują konta."
 
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:82
 msgid "Split door sales by entrance, date, or ticket type. You'll get a link and a PIN to share with staff — no account needed on their end."
@@ -18461,7 +18485,7 @@ msgstr "Start"
 
 #: src/components/modals/SelectCheckInListModal/index.tsx:48
 msgid "Start check-in"
-msgstr "Rozpocznij weryfikację"
+msgstr "Rozpocznij odprawę"
 
 #: src/components/modals/CreateEventModal/index.tsx:387
 msgid "Start date"
@@ -18626,7 +18650,7 @@ msgstr "Jeszcze chwila. To może potrwać kilka sekund."
 
 #: src/components/common/ImpersonationBanner/index.tsx:53
 msgid "Stop Impersonating"
-msgstr "Zatrzymaj personifikację"
+msgstr "Zatrzymaj podszywanie się"
 
 #: src/components/routes/emails/Unsubscribe/index.tsx:44
 msgid "Stop receiving emails that help you set up and run your events. Emails about your orders and account will still be sent."
@@ -18772,7 +18796,7 @@ msgstr "Subskrypcja"
 #: src/components/common/InlineOrderSummary/index.tsx:156
 #: src/components/common/OrderSummary/index.tsx:53
 msgid "Subtotal"
-msgstr "Razem część"
+msgstr "Suma częściowa"
 
 #: src/components/common/OrganizerWebhookTable/index.tsx:155
 #: src/components/layouts/Checkout/index.tsx:244
@@ -18782,7 +18806,7 @@ msgstr "Powodzenie"
 
 #: src/components/modals/InviteUserModal/index.tsx:43
 msgid "Success! {0} will receive an email shortly."
-msgstr "Powodzenie! {0} otrzyma email wkrótce."
+msgstr "Powodzenie! {0} otrzyma wkrótce e-mail."
 
 #: src/hooks/useAttendeeActions.tsx:65
 msgid "Successfully {0} attendee"
@@ -18794,7 +18818,7 @@ msgstr "Pomyślnie potwierdzono adres e-mail"
 
 #: src/components/routes/profile/ConfirmEmailChange/index.tsx:31
 msgid "Successfully confirmed email change"
-msgstr "Pomyślnie zmianiono adres e-mail"
+msgstr "Pomyślnie zmieniono adres e-mail"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:152
 msgid "Successfully created attendee"
@@ -18842,7 +18866,7 @@ msgstr "Pomyślnie zaktualizowano przypisanie pojemności"
 
 #: src/components/modals/EditCheckInListModal/index.tsx:53
 msgid "Successfully updated Check-In List"
-msgstr "Pomyślnie zaktualizowano listę weryfikacyjną"
+msgstr "Zaktualizowano listę odpraw"
 
 #: src/components/routes/event/Settings/Sections/EmailSettings/GeneralEmailSettings.tsx:44
 msgid "Successfully Updated Email Settings"
@@ -19044,7 +19068,7 @@ msgstr "Dotknij produktu, aby rozpocząć sprzedaż"
 
 #: src/ee/box-office/components/layouts/BoxOffice/BoxOfficeSeatMap.tsx:245
 msgid "Tap a seat to add it, or set counts first"
-msgstr "Dotknij miejsca, aby je dodać, lub najpierw ustaw liczby"
+msgstr "Dotknij miejsca, aby je dodać, lub najpierw ustaw ilości"
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:980
 msgid "Tap dates like a calendar."
@@ -19172,7 +19196,7 @@ msgstr "Powiedz nam o swojej organizacji. Informacja ta będzie wyświetlana na 
 
 #: src/ee/seating/components/SeatPicker/Basket.tsx:60
 msgid "Tell us how many seats you need and we will find the best ones next to each other."
-msgstr "Podaj, ilu miejsc potrzebujesz, a znajdziemy najlepsze obok siebie."
+msgstr "Podaj, ile miejsc potrzebujesz, a znajdziemy najlepsze obok siebie."
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1169
 msgid "Tell us how often your event repeats and we'll create all the dates for you."
@@ -19275,7 +19299,7 @@ msgstr "To był Twój ostatni kod odzyskiwania. Wygeneruj teraz nowy zestaw, aby
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:838
 msgid "That's {totalOccurrences} sessions — the maximum is {max}. Shorten the range or frequency."
-msgstr "To {totalOccurrences} sesji — maksimum to {max}. Skróć zakres lub częstotliwość."
+msgstr "Wychodzi {totalOccurrences} terminów — maksymalnie {max}. Skróć zakres lub częstotliwość."
 
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:54
 msgid "That's a wrap"
@@ -19332,7 +19356,7 @@ msgstr "Karta została odrzucona"
 
 #: src/components/layouts/CheckIn/index.tsx:89
 msgid "The check-in list you are looking for does not exist."
-msgstr "Lista weryfikacyjna, której szukasz, nie istnieje."
+msgstr "Lista odpraw, której szukasz, nie istnieje."
 
 #: src/components/routes/welcome/index.tsx:214
 msgid "The code will expire in 10 minutes. Check your spam folder if you don't see the email."
@@ -19397,7 +19421,7 @@ msgstr "Pierwsze zdjęcie jest używane w line-upie. Najlepiej wyglądają zdję
 
 #: src/components/modals/CancelOrderModal/index.tsx:78
 msgid "The full order amount will be refunded to the customer's original payment method."
-msgstr "Pełna kwota zamówienia zostanie zwrócona do oryginalnej metody płatności klienta."
+msgstr "Pełna kwota zamówienia zostanie zwrócona na oryginalną metodę płatności klienta."
 
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:305
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:317
@@ -19582,7 +19606,7 @@ msgstr "Slot musi mieć jakiś czas trwania"
 #: src/components/common/EmailTemplateSettings/EmailTemplateSettingsBase.tsx:156
 #: src/components/common/EmailTemplateSettings/EmailTemplateSettingsBase.tsx:187
 msgid "The template body contains invalid Liquid syntax. Please correct it and try again."
-msgstr "Treść szablonu zawiera nieprawidłową składnię Liquid. Proszę to poprawić i spróbować ponownie."
+msgstr "Treść szablonu zawiera nieprawidłową składnię Liquid. Popraw to i spróbuj ponownie."
 
 #: src/ee/sso/components/SingleSignOn/TestSignIn.tsx:41
 msgid "The test sign-in didn't finish."
@@ -19623,7 +19647,7 @@ msgstr "Nie udało się wczytać przesłanego obrazu. Spróbuj przesłać go pon
 
 #: src/components/routes/organizer/Payments/Vat/VatSettingsForm.tsx:83
 msgid "The VAT number could not be validated. Please check the number and try again."
-msgstr "Numer VAT nie mógł być zweryfikowany. Proszę sprawdzić numer i spróbować ponownie."
+msgstr "Nie udało się zweryfikować numeru VAT. Sprawdź numer i spróbuj ponownie."
 
 #: src/ee/seating/components/routes/event/Seating/index.tsx:51
 msgid "The venue seat map could not be compared"
@@ -19668,7 +19692,7 @@ msgstr "To wydarzenie nie ma nadchodzących terminów"
 
 #: src/components/modals/RefundOrderModal/index.tsx:180
 msgid "There is a refund pending. Please wait for it to complete before requesting another refund."
-msgstr "Zwrot jest w toku. Proszę czekać na jego zakończenie przed złożeniem nowego żądania zwrotu."
+msgstr "Zwrot jest w toku. Poczekaj na jego zakończenie, zanim poprosisz o kolejny zwrot."
 
 #: src/hooks/useOrderActions.tsx:56
 msgid "There was an error marking the order as paid"
@@ -19676,7 +19700,7 @@ msgstr "Błąd podczas oznaczania zamówienia jako opłaconego"
 
 #: src/hooks/useFormErrorResponseHandler.tsx:32
 msgid "There was an error processing your request. Please try again."
-msgstr "Podczas przetwarzania Twojego żądania pojawiła się błąd. Proszę spróbować ponownie."
+msgstr "Podczas przetwarzania Twojego żądania pojawił się błąd. Spróbuj ponownie."
 
 #: src/hooks/useOrderActions.tsx:63
 msgid "There was an error sending your message"
@@ -19708,7 +19732,7 @@ msgstr "Te wydarzenia są niedostępne"
 
 #: src/components/forms/ProductForm/index.tsx:355
 msgid "These prices apply across all dates in your schedule, and each tier's quantity can be per date or a total across all dates. Sale dates on tiers apply globally. You can override prices and per-date quantities for individual dates on the <0>Occurrence Schedule page</0>."
-msgstr "Te ceny dotyczą wszystkich dat w harmonogramie, a ilość każdego poziomu może być na datę lub łączna dla wszystkich dat. Daty sprzedaży poziomów obowiązują globalnie. Ceny i ilości na datę dla poszczególnych dat możesz nadpisać na <0>stronie Harmonogram dat</0>."
+msgstr "Te ceny dotyczą wszystkich dat w harmonogramie, a ilość każdego poziomu może być na datę lub łączna dla wszystkich dat. Daty sprzedaży poziomów obowiązują globalnie. Ceny i ilości na datę dla poszczególnych dat możesz nadpisać na <0>stronie Harmonogram terminów</0>."
 
 #: src/ee/seating/components/SeatPicker/Basket.tsx:111
 msgid "These seats are sold out"
@@ -19815,27 +19839,27 @@ msgstr "Ta kategoria jest ukryta przed publicznym widokiem"
 
 #: src/components/common/CheckInListList/index.tsx:74
 msgid "This check-in list has expired"
-msgstr "Ta lista weryfikacyjna wygasła"
+msgstr "Ta lista odpraw wygasła"
 
 #: src/components/layouts/CheckIn/index.tsx:104
 msgid "This check-in list has expired and is no longer available for check-ins."
-msgstr "Ta lista weryfikacyjna wygasła i nie jest już dostępna."
+msgstr "Ta lista odpraw wygasła i nie jest już dostępna do odpraw."
 
 #: src/components/common/CheckInListList/index.tsx:81
 msgid "This check-in list is active"
-msgstr "Ta lista weryfikacyjna jest aktywna"
+msgstr "Ta lista odpraw jest aktywna"
 
 #: src/components/common/CheckInListList/index.tsx:78
 msgid "This check-in list is not active yet"
-msgstr "Ta lista weryfikacyjna nie jest jeszcze aktywna"
+msgstr "Ta lista odpraw nie jest jeszcze aktywna"
 
 #: src/components/layouts/CheckIn/index.tsx:143
 msgid "This check-in list is not yet active and is not available for check-ins."
-msgstr "Ta lista weryfikacyjna nie jest jeszcze aktywna i nie jest dostępna."
+msgstr "Ta lista odpraw nie jest jeszcze aktywna i nie można jej użyć do odpraw."
 
 #: src/components/layouts/CheckIn/index.tsx:121
 msgid "This check-in list is scoped to a session that has been cancelled, so it can no longer be used for check-ins."
-msgstr "Ta lista weryfikacyjna dotyczy sesji, która została odwołana, więc nie można jej już używać do weryfikacji."
+msgstr "Ta lista odpraw dotyczy sesji, która została odwołana, więc nie można jej już użyć do odpraw."
 
 #: src/components/forms/AffiliateForm/index.tsx:41
 msgid "This code will be used to track sales. Only letters, numbers, hyphens, and underscores allowed."
@@ -20004,7 +20028,7 @@ msgstr "To jest wydarzenie jednorazowe."
 
 #: src/components/routes/event/Settings/Sections/LocationSettings/index.tsx:157
 msgid "This is an online event"
-msgstr "To jest wydarzenia online"
+msgstr "To jest wydarzenie online"
 
 #: src/components/routes/settings/Security/SignInMethods.tsx:193
 msgid "This is how you sign in. Add a password or another option before removing it."
@@ -20053,7 +20077,7 @@ msgstr "Ta wiadomość zostanie dołączona do stopki wszystkich wiadomości e-m
 
 #: src/components/routes/event/Settings/Sections/HomepageAndCheckoutSettings/index.tsx:105
 msgid "This message will only be shown if order is completed successfully. Orders awaiting payment will not show this message"
-msgstr "Wiadomość ta zostanie wyświetlona wyłącznie po pomyślnym opłaceniu zamówienia. Nie będą widoczna przy zamówieniach oczekujących na płatność."
+msgstr "Wiadomość ta zostanie wyświetlona wyłącznie po pomyślnym opłaceniu zamówienia. Nie będzie widoczna przy zamówieniach oczekujących na płatność."
 
 #: src/components/routes/admin/Configurations/index.tsx:225
 msgid "This name is visible to end users"
@@ -20077,7 +20101,7 @@ msgstr "To zamówienie zostało anulowane."
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:386
 msgid "This order has expired. Please start again."
-msgstr "To zamówienie wygasło. Proszę spróbować ponownie."
+msgstr "To zamówienie wygasło. Spróbuj ponownie."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:440
 msgid "This order is being processed."
@@ -20085,7 +20109,7 @@ msgstr "To zamówienie jest przetwarzane."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:431
 msgid "This order is complete."
-msgstr "To zamówienie jest pełne."
+msgstr "To zamówienie jest zakończone."
 
 #: src/components/forms/StripeCheckoutForm/index.tsx:144
 msgid "This order page is no longer available."
@@ -20145,7 +20169,7 @@ msgstr "To cykliczne wydarzenie nie ma jeszcze terminów, więc uczestnicy nie m
 
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:113
 msgid "This report is for informational purposes only. Always consult with a tax professional before using this data for accounting or tax purposes. Please cross-reference with your Stripe dashboard as Hi.Events may be missing historical data."
-msgstr "Ten raport jest tylko do celów informacyjnych. Zawsze konsultuj się z profesjonalistą podatkowymi przed użyciem tych danych do celów rachunkowych lub podatkowych. Proszę odnieść się do pulpitu Stripe, ponieważ Hi.Events może brakować danych historycznych."
+msgstr "Ten raport jest tylko do celów informacyjnych. Zawsze konsultuj się z doradcą podatkowym przed użyciem tych danych do celów rachunkowych lub podatkowych. Porównaj dane z panelem Stripe, ponieważ w Hi.Events może brakować danych historycznych."
 
 #: src/components/routes/auth/ResetPassword/index.tsx:28
 msgid "This reset password link is invalid or expired."
@@ -20194,7 +20218,7 @@ msgstr "Ten bilet nie jest już ważny"
 
 #: src/hooks/useCheckInController.tsx:276
 msgid "This ticket was just scanned. Please wait before scanning again."
-msgstr "Ten bilet właśnie został zeskanowany. Proszę czekać przed zeskanowaniem ponownie."
+msgstr "Ten bilet właśnie został zeskanowany. Odczekaj chwilę przed ponownym zeskanowaniem."
 
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:328
 msgid "This tier's quantity is shared across all dates"
@@ -20346,7 +20370,7 @@ msgstr "Typ biletu"
 
 #: src/components/layouts/Event/index.tsx:142
 msgid "Ticketing & Sales"
-msgstr "Ticketing i sprzedaż"
+msgstr "Zapisy i sprzedaż"
 
 #: src/components/routes/my-tickets/index.tsx:102
 msgid "tickets"
@@ -20432,15 +20456,15 @@ msgstr "Bilety, ceny, podatki i opłaty, dodatki oraz mapa miejsc"
 #: src/components/forms/ProductForm/buildPreviewEvent.ts:64
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:166
 msgid "Tier {0}"
-msgstr "Warstwa {0}"
+msgstr "Poziom {0}"
 
 #: src/components/forms/ProductForm/index.tsx:346
 msgid "Tiered products allow you to offer multiple price options for the same product. This is perfect for early bird products, or offering different price options for different groups of people."
-msgstr "Produkty progowe pozwalają na oferowanie wielu opcji cenowych dla tego samego produktu. Jest to idealne rozwiązanie dla biletów typu „early bird” lub oferowania różnych cen dla różnych grup odbiorców."
+msgstr "Produkty z poziomami cenowymi pozwalają na oferowanie wielu opcji cenowych dla tego samego produktu. Jest to idealne rozwiązanie dla biletów typu „early bird” lub oferowania różnych cen dla różnych grup odbiorców."
 
 #: src/components/forms/ProductForm/index.tsx:298
 msgid "Tiers"
-msgstr "Progi"
+msgstr "Poziomy"
 
 #: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:69
 #: src/constants/socialMediaConfig.ts:32
@@ -20892,7 +20916,7 @@ msgstr "Uwierzytelnianie dwuskładnikowe zresetowane"
 
 #: src/components/routes/settings/Team/index.tsx:166
 msgid "Two-factor on"
-msgstr "Weryfikacja dwuetapowa włączona"
+msgstr "Uwierzytelnianie dwuskładnikowe włączone"
 
 #: src/components/forms/TaxAndFeeForm/index.tsx:39
 #: src/components/routes/admin/Announcements/index.tsx:158
@@ -20957,12 +20981,12 @@ msgstr "Nie udało się odprawić"
 
 #: src/hooks/useCheckInController.tsx:217
 msgid "Unable to check in attendee"
-msgstr "Nie można sprawdzić w uczestnika"
+msgstr "Nie udało się odprawić uczestnika"
 
 #: src/hooks/useCheckInController.tsx:243
 #: src/hooks/useCheckInController.tsx:245
 msgid "Unable to check out attendee"
-msgstr "Nie można wylogować uczestnika"
+msgstr "Nie udało się cofnąć odprawy uczestnika"
 
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/SellTab.tsx:285
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/SellTab.tsx:285
@@ -20971,11 +20995,11 @@ msgstr "Nie udało się zakończyć sprzedaży"
 
 #: src/components/modals/CreateProductModal/index.tsx:70
 msgid "Unable to create product. Please check the your details"
-msgstr "Nie można stworzyć produktu. Proszę sprawdzić swoje dane"
+msgstr "Nie można utworzyć produktu. Sprawdź swoje dane"
 
 #: src/components/routes/product-widget/SelectProducts/index.tsx:345
 msgid "Unable to create product. Please check your details"
-msgstr "Nie można stworzyć produktu. Proszę sprawdzić swoje dane"
+msgstr "Nie można utworzyć produktu. Sprawdź swoje dane"
 
 #: src/components/common/WidgetEditor/index.tsx:161
 msgid "Unable to delete the widget"
@@ -20983,7 +21007,7 @@ msgstr "Nie udało się usunąć widżetu"
 
 #: src/components/modals/DuplicateProductModal/index.tsx:121
 msgid "Unable to duplicate product. Please check the your details"
-msgstr "Nie można zduplikować produktu. Proszę sprawdzić swoje dane"
+msgstr "Nie można zduplikować produktu. Sprawdź swoje dane"
 
 #: src/hooks/useCheckInController.tsx:291
 msgid "Unable to fetch attendee"
@@ -21041,7 +21065,7 @@ msgstr "Nie udało się przełączyć daty"
 
 #: src/hooks/useCheckInController.tsx:163
 msgid "Unable to undo check-in"
-msgstr "Nie udało się cofnąć weryfikacji"
+msgstr "Nie udało się cofnąć odprawy"
 
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:81
 msgid "Unable to void sale"
@@ -21083,7 +21107,7 @@ msgstr "Unikalni kupujący: {0}"
 
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:30
 msgid "Unique Customers"
-msgstr "Unikalne klienty"
+msgstr "Unikalni klienci"
 
 #: src/components/common/LocationPicker/index.tsx:269
 #: src/components/modals/LocationEditModal/index.tsx:158
@@ -21506,7 +21530,7 @@ msgstr "Używany do powiadomień i gdy uczestnicy się z Tobą kontaktują."
 
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:135
 msgid "Used for the Scan tab and for checking attendees in after a sale"
-msgstr "Używana w zakładce Skanuj i do odprawy uczestników po sprzedaży"
+msgstr "Używana w zakładce Skanuj i do odprawiania uczestników po sprzedaży"
 
 #: src/components/common/CookieConsentBanner/index.tsx:67
 msgid "Used to measure and personalise ads."
@@ -21649,7 +21673,7 @@ msgstr "Usługa walidacji VAT tymczasowo niedostępna"
 
 #: src/components/forms/TaxAndFeeForm/index.tsx:22
 msgid "VAT, GST or sales tax"
-msgstr "VAT lub podatek od sprzedaży"
+msgstr "VAT, GST lub podatek od sprzedaży"
 
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:305
 msgid "VAT: {0}"
@@ -21789,7 +21813,7 @@ msgstr "Zobacz wszystkie funkcje"
 
 #: src/components/modals/SelectCheckInListModal/index.tsx:87
 msgid "View all check-in lists"
-msgstr "Zobacz wszystkie listy weryfikacyjne"
+msgstr "Zobacz wszystkie listy odpraw"
 
 #: src/components/routes/admin/Messages/index.tsx:108
 msgid "View all messages sent across the platform"
@@ -21942,7 +21966,7 @@ msgstr "Vimeo"
 
 #: src/components/forms/CheckInListForm/index.tsx:101
 msgid "VIP check-in list"
-msgstr "Lista weryfikacyjna VIP"
+msgstr "Lista odpraw VIP"
 
 #: src/components/forms/ProductForm/index.tsx:204
 msgid "VIP Ticket"
@@ -22034,7 +22058,7 @@ msgstr "Ostrzeżenie: To jest domyślna konfiguracja systemu. Zmiany wpłyną na
 
 #: src/components/routes/product-widget/PaymentReturn/index.tsx:89
 msgid "We could not process your payment. Please try again or contact support."
-msgstr "Nie mogliśmy przetworzyć Twojej płatności. Proszę spróbować ponownie lub skontaktować się z pomocą techniczną."
+msgstr "Nie mogliśmy przetworzyć Twojej płatności. Spróbuj ponownie lub skontaktuj się z pomocą techniczną."
 
 #: src/components/routes/sso/Callback/SsoErrorState.tsx:135
 msgid "We couldn't confirm it's you"
@@ -22051,7 +22075,7 @@ msgstr "Nie udało się utworzyć linku do płatności. Spróbuj ponownie."
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:66
 msgid "We couldn't delete the category. Please try again."
-msgstr "Nie mogliśmy usunąć kategorii. Proszę spróbować ponownie."
+msgstr "Nie mogliśmy usunąć kategorii. Spróbuj ponownie."
 
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:130
 msgid "We couldn't disconnect this Stripe account. Please try again."
@@ -22095,11 +22119,11 @@ msgstr "Nie znaleźliśmy tego rekordu TXT podczas codziennego sprawdzania. Przy
 
 #: src/hooks/useOccurrenceCheckIn.tsx:43
 msgid "We couldn't load the check-in lists. Please try again."
-msgstr "Nie udało się wczytać list weryfikacyjnych. Spróbuj ponownie."
+msgstr "Nie udało się wczytać list odpraw. Spróbuj ponownie."
 
 #: src/components/common/ErrorLoadingMessage/index.tsx:13
 msgid "We couldn't load the data. Please try again."
-msgstr "Nie mogliśmy załadować danych. Proszę spróbować ponownie."
+msgstr "Nie mogliśmy załadować danych. Spróbuj ponownie."
 
 #: src/ee/box-office/components/layouts/BoxOffice/tabs/SellTab.tsx:448
 msgid "We couldn't load the products. Please try again."
@@ -22136,7 +22160,7 @@ msgstr "Nie udało się odczytać schowka. Naciśnij Ctrl+V lub ⌘+V, aby wklei
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:107
 msgid "We couldn't reorder the categories. Please try again."
-msgstr "Nie mogliśmy zmienić kolejności kategorii. Proszę spróbować ponownie."
+msgstr "Nie mogliśmy zmienić kolejności kategorii. Spróbuj ponownie."
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/ReportOfflinePayment/index.tsx:31
 msgid "We couldn't send your message. Please try again."
@@ -22152,7 +22176,7 @@ msgstr "Nie udało się Cię zalogować przez {providerName}"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:458
 msgid "We hit a snag loading this page. Please try again."
-msgstr "Napotkaliśmy problem podczas ładowania tej strony. Proszę spróbować ponownie."
+msgstr "Napotkaliśmy problem podczas ładowania tej strony. Spróbuj ponownie."
 
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:236
 msgid "We partner with Stripe to send payouts straight to your bank account."
@@ -22181,15 +22205,15 @@ msgstr "Używamy plików cookie, aby lepiej zrozumieć, jak korzysta się z witr
 
 #: src/components/routes/product-widget/PaymentReturn/index.tsx:100
 msgid "We were unable to confirm your payment. Please try again or contact support."
-msgstr "Nie mogliśmy potwierdzić Twojej płatności. Proszę spróbować ponownie lub skontaktować się z pomocą techniczną."
+msgstr "Nie mogliśmy potwierdzić Twojej płatności. Spróbuj ponownie lub skontaktuj się z pomocą techniczną."
 
 #: src/components/routes/organizer/Payments/Vat/VatSettingsForm.tsx:95
 msgid "We were unable to validate your VAT number after multiple attempts. We'll continue trying in the background. Please check back later."
-msgstr "Nie mogliśmy zweryfikować numeru VAT po wielu próbach. Będziemy kontynuować próby w tle. Proszę sprawdzić później."
+msgstr "Nie mogliśmy zweryfikować numeru VAT po wielu próbach. Będziemy kontynuować próby w tle. Sprawdź później."
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1168
 msgid "We'll create all {totalOccurrences} sessions — you can edit or remove any date afterwards"
-msgstr "Utworzymy wszystkie {totalOccurrences} sesji — potem możesz edytować lub usunąć dowolny termin"
+msgstr "Utworzymy wszystkie terminy ({totalOccurrences}) — potem możesz edytować lub usunąć dowolny z nich"
 
 #: src/components/modals/InviteUserModal/index.tsx:62
 msgid "We'll email them a link to join your account."
@@ -22222,7 +22246,7 @@ msgstr "Zweryfikujemy Twój numer VAT w tle. W przypadku jakichkolwiek problemó
 
 #: src/components/routes/product-widget/PaymentReturn/index.tsx:91
 msgid "We're processing your order. Please wait..."
-msgstr "Przetwarzamy Twoje zamówienie. Proszę czekać..."
+msgstr "Przetwarzamy Twoje zamówienie. Poczekaj chwilę..."
 
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:98
 msgid "We've also emailed this link to {0}. Anyone with the link can view and pay for this order, so only share it with the person paying. It stops working on {payBy}."
@@ -22363,7 +22387,7 @@ msgstr "Do jakich produktów odnosi się ten kod? (Domyślnie dotyczy wszystkich
 
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:48
 msgid "What products should this capacity apply to?"
-msgstr "Do jakich produktów powinna dotyczyć ta pojemność?"
+msgstr "Jakich produktów powinna dotyczyć ta pojemność?"
 
 #: src/components/modals/CreateEventModal/index.tsx:350
 msgid "What should people expect?"
@@ -22408,7 +22432,7 @@ msgstr "Gdy „{0}”: {conditionValues}"
 
 #: src/components/forms/WebhookForm/index.tsx:129
 msgid "When a check-in is deleted"
-msgstr "Gdy weryfikacja zostanie usunięta"
+msgstr "Gdy odprawa zostanie usunięta"
 
 #: src/components/forms/WebhookForm/index.tsx:135
 msgid "When a date is cancelled on a recurring event"
@@ -22452,7 +22476,7 @@ msgstr "Gdy uczestnik zostanie anulowany"
 
 #: src/components/forms/WebhookForm/index.tsx:123
 msgid "When an attendee is checked in"
-msgstr "Gdy uczestnik zostanie zweryfikowany"
+msgstr "Gdy uczestnik zostanie odprawiony"
 
 #: src/components/forms/WebhookForm/index.tsx:111
 msgid "When an attendee is updated"
@@ -22488,11 +22512,11 @@ msgstr "Gdy zamówienie zostanie zaktualizowane"
 
 #: src/components/forms/CheckInListForm/index.tsx:160
 msgid "When check-in closes"
-msgstr "Gdy weryfikacja się zakończy"
+msgstr "Gdy odprawa się zakończy"
 
 #: src/components/forms/CheckInListForm/index.tsx:155
 msgid "When check-in opens"
-msgstr "Gdy weryfikacja się rozpocznie"
+msgstr "Gdy odprawa się rozpocznie"
 
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:374
 msgid "When customers purchase tickets, their orders will appear here."
@@ -22500,7 +22524,7 @@ msgstr "Gdy klienci kupią bilety, ich zamówienia pojawią się tutaj."
 
 #: src/components/routes/event/Settings/Sections/HomepageAndCheckoutSettings/index.tsx:136
 msgid "When enabled, buyers can copy their own name and email onto all attendees at once. Turn this off to remove the \"All attendees\" option; buyers can still copy to the first attendee, and the rest must be entered individually."
-msgstr "Gdy ta opcja jest włączona, kupujący mogą za jednym razem skopiować swoje imię, nazwisko i e-mail do danych wszystkich uczestników. Wyłącz tę funkcję, aby usunąć opcję \"Wszyscy uczestnicy\"; Kupujący nadal będą mogli skopiować dane do pierwszego uczestnika, ale pozostałe dane będą musieli wprowadzić ręcznie."
+msgstr "Gdy ta opcja jest włączona, kupujący mogą za jednym razem skopiować swoje imię, nazwisko i e-mail do danych wszystkich uczestników. Wyłącz tę funkcję, aby usunąć opcję \"Wszyscy uczestnicy\"; kupujący nadal będą mogli skopiować dane do pierwszego uczestnika, ale pozostałe dane będą musieli wprowadzić ręcznie."
 
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:274
 msgid "When enabled, invoices will be generated for ticket orders. Invoices will sent along with the order confirmation email. Attendees can also download their invoices from the order confirmation page."
@@ -22564,7 +22588,7 @@ msgstr "Który bilet dla {0}?"
 
 #: src/components/forms/CheckInListForm/index.tsx:120
 msgid "Which tickets should be associated with this check-in list?"
-msgstr "Które bilety powinny być powiązane z tą listą weryfikacyjną?"
+msgstr "Które bilety powinny być powiązane z tą listą odpraw?"
 
 #: src/ee/licensing/licenceNotice.ts:59
 msgid "White-label"
@@ -22603,7 +22627,7 @@ msgstr "Widżet usunięty"
 #: src/components/layouts/Event/index.tsx:164
 #: src/components/layouts/OrganizerLayout/index.tsx:123
 msgid "Widget Embed"
-msgstr "Osadzanie widgetu"
+msgstr "Osadzanie widżetu"
 
 #: src/components/common/WidgetEditor/index.tsx:253
 msgid "Widget options"
@@ -22743,7 +22767,7 @@ msgstr "Zmieniasz swój e-mail na <0>{0}</0>."
 
 #: src/components/common/ImpersonationBanner/index.tsx:40
 msgid "You are impersonating <0>{0}</0> ({1})"
-msgstr "Podszywa się pod <0>{0}</0> ({1})"
+msgstr "Podszywasz się pod <0>{0}</0> ({1})"
 
 #: src/components/modals/RefundOrderModal/index.tsx:149
 msgid "You are issuing a partial refund. The customer will be refunded {0} {1}."
@@ -22829,7 +22853,7 @@ msgstr "Nie możesz zmienić typu produktu, ponieważ istnieją uczestnicy powi�
 #: src/hooks/useCheckInController.tsx:261
 #: src/hooks/useCheckInController.tsx:330
 msgid "You cannot check in attendees with unpaid orders. This setting can be changed in the event settings."
-msgstr "Nie możesz zweryfikować uczestników z nieopłaconymi zamówieniami. To ustawienie można zmienić w ustawieniach wydarzenia."
+msgstr "Nie możesz odprawić uczestników z nieopłaconymi zamówieniami. To ustawienie można zmienić w ustawieniach wydarzenia."
 
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:51
 msgid "You cannot delete the last category."
@@ -22975,11 +22999,11 @@ msgstr "Nie będziesz już otrzymywać tych e-maili. E-maile dotyczące zamówie
 
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:175
 msgid "You'll be signed out and will need to sign in again with {providerName}."
-msgstr "Zostaniesz wylogowany(-a) i będziesz musieć zalogować się ponownie przez {providerName}."
+msgstr "Twoja sesja zostanie zakończona — zaloguj się ponownie przez {providerName}."
 
 #: src/components/modals/CreateCheckInListModal/index.tsx:62
 msgid "You'll need a ticket before you can create a check-in list."
-msgstr "Zanim utworzysz listę weryfikacyjną, musisz dodać przynajmniej jeden bilet."
+msgstr "Zanim utworzysz listę odpraw, musisz dodać przynajmniej jeden bilet."
 
 #: src/ee/box-office/components/modals/CreateBoxOfficeModal/index.tsx:71
 msgid "You'll need a ticket or product before you can sell at the door."
@@ -22987,7 +23011,7 @@ msgstr "Potrzebujesz biletu lub produktu, zanim zaczniesz sprzedawać przy wejś
 
 #: src/components/modals/CreateCapacityAssignmentModal/index.tsx:51
 msgid "You'll need at a product before you can create a capacity assignment."
-msgstr "Zanim będziesz mógł przypisać pojemność, musisz dodać przynajmniej jeden produkt"
+msgstr "Zanim będziesz mógł przypisać pojemność, musisz dodać przynajmniej jeden produkt."
 
 #: src/components/common/ProductsTable/ProductsBlankSlate/index.tsx:44
 msgid "You'll need at least one product to get started. Free, paid or let the user decide what to pay."
@@ -23031,7 +23055,7 @@ msgstr "Kończą Ci się kody. Wygeneruj nowy zestaw, aby nie zostać zablokowan
 
 #: src/components/routes/auth/Login/RecoveryCodeNotice.tsx:22
 msgid "You're signed in"
-msgstr "Jesteś zalogowany(-a)"
+msgstr "Jesteś zalogowany"
 
 #: src/components/routes/auth/AcceptInvitation/index.tsx:139
 msgid "You're signed in as {0}"
@@ -23131,7 +23155,7 @@ msgstr "Twoja przeglądarka zablokowała kopiowanie. Zaznacz klucz i skopiuj go 
 
 #: src/components/modals/CheckInListSuccessModal/index.tsx:23
 msgid "Your check-in list has been created successfully. Share the link below with your check-in staff."
-msgstr "Lista weryfikacyjna została pomyślnie utworzona. Udostępnij poniższy link obsłudze wydarzenia."
+msgstr "Lista odpraw została utworzona. Udostępnij poniższy link obsłudze."
 
 #: src/components/routes/event/HomepageDesigner/LayoutPicker/index.tsx:73
 msgid "Your cover image is landscape, so it will look small here. Flyer works best with square or portrait artwork."
@@ -23163,7 +23187,7 @@ msgstr "Twój e-mail"
 
 #: src/components/routes/settings/Profile/index.tsx:176
 msgid "Your email request change to <0>{0}</0> is pending. Please check your email to confirm"
-msgstr "Twoja prośba o zmianę e-maila na <0>{0}</0> jest w toku. Proszę sprawdzić e-mail, aby potwierdzić"
+msgstr "Twoja prośba o zmianę e-maila na <0>{0}</0> jest w toku. Sprawdź e-mail, aby potwierdzić"
 
 #: src/components/routes/event/Lineup/ScheduleBuilder/index.tsx:140
 msgid "Your event has no date on this day, so slots here won't show on your event page."
@@ -23340,11 +23364,11 @@ msgstr "Twój link do płatności jest gotowy"
 
 #: src/components/forms/StripeCheckoutForm/index.tsx:103
 msgid "Your payment was not successful, please try again."
-msgstr "Twoja płatność nie powiodła się, proszę spróbować ponownie."
+msgstr "Twoja płatność nie powiodła się, spróbuj ponownie."
 
 #: src/components/forms/StripeCheckoutForm/index.tsx:169
 msgid "Your payment was unsuccessful. Please try again."
-msgstr "Twoja płatność nie powiodła się. Proszę spróbować ponownie."
+msgstr "Twoja płatność nie powiodła się. Spróbuj ponownie."
 
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:211
 msgid "Your places are held for up to {0} while you wait for payment. If nobody pays in time, they are released."
@@ -23372,7 +23396,7 @@ msgstr "Twoje kody odzyskiwania i zaufane urządzenia zostaną usunięte."
 
 #: src/components/modals/RefundOrderModal/index.tsx:60
 msgid "Your refund is processing."
-msgstr "Zwrot jest procesowany."
+msgstr "Zwrot jest przetwarzany."
 
 #: src/hooks/useCheckInController.tsx:78
 msgid "Your saved date filter is no longer available — showing all dates."
@@ -23469,3 +23493,42 @@ msgstr "Oddal"
 
 msgid "Full Name"
 msgstr "Imię i nazwisko"
+
+msgid "Admit One"
+msgstr "Wstęp dla 1 osoby"
+
+msgid "Sat, Aug 16 · 8:00 PM · Dublin"
+msgstr "sob., 16 sie · 20:00 · Dublin"
+
+msgid "Door"
+msgstr "Wejście"
+
+msgid "Processing image..."
+msgstr "Przetwarzanie obrazu..."
+
+msgid "Uploaded preview"
+msgstr "Podgląd przesłanego obrazu"
+
+msgid "Replace Image"
+msgstr "Zmień obraz"
+
+msgid "Click to upload"
+msgstr "Kliknij, aby przesłać"
+
+msgid "Drag & drop or click to upload"
+msgstr "Przeciągnij i upuść lub kliknij, aby przesłać"
+
+msgid "Images only · Max 5MB"
+msgstr "Tylko obrazy · maks. 5 MB"
+
+msgid "Payload:"
+msgstr "Treść żądania:"
+
+msgid "Response:"
+msgstr "Odpowiedź:"
+
+msgid "Pick dates range"
+msgstr "Wybierz zakres dat"
+
+msgid "Your Company Ltd"
+msgstr "Twoja firma"

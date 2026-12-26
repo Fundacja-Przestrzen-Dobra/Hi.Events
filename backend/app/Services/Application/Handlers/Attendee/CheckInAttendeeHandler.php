@@ -77,7 +77,6 @@ class CheckInAttendeeHandler
      */
     private function validateAction(AttendeeDomainObject $attendee, CheckInAttendeeDTO $checkInAttendeeDTO): void
     {
-        $actionName = $checkInAttendeeDTO->action === CheckInAction::CHECK_IN ? __('in') : __('out');
         $isInvalidCheckIn = $attendee->getCheckedInAt() !== null && $checkInAttendeeDTO->action === CheckInAction::CHECK_IN;
         $isInvalidCheckOut = $attendee->getCheckedInAt() === null && $checkInAttendeeDTO->action === CheckInAction::CHECK_OUT;
 
@@ -90,17 +89,18 @@ class CheckInAttendeeHandler
                 $checkInAttendeeDTO->action === CheckInAction::CHECK_IN ? $attendee->getCheckedInBy() : $attendee->getCheckedOutBy()
             );
 
+            $message = $checkInAttendeeDTO->action === CheckInAction::CHECK_IN
+                ? __('Cannot check in attendee as they were already checked in by :fullName :time.')
+                : __('Cannot check out attendee as they were already checked out by :fullName :time.');
+
             throw new CannotCheckInException(
-                __(
-                    'Cannot check :actionName attendee as they were already checked :actionName by :fullName :time.',
-                    [
-                        'actionName' => $actionName,
-                        'fullName' => $user->getFullName(),
-                        'time' => $checkInAttendeeDTO->action === CheckInAction::CHECK_IN
-                            ? Carbon::createFromTimeString($attendee->getCheckedInAt())->ago()
-                            : '',
-                    ]
-                )
+                $message,
+                [
+                    'fullName' => $user->getFullName(),
+                    'time' => $checkInAttendeeDTO->action === CheckInAction::CHECK_IN
+                        ? Carbon::createFromTimeString($attendee->getCheckedInAt())->ago()
+                        : '',
+                ]
             );
         }
     }

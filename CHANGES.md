@@ -413,3 +413,35 @@ konfiguracji nie dostają żadnych pytań. Istniejące wydarzenia uzupełnia ide
   `APP_EMAIL_LOGO_URL`); w nagłówku maila logo organizacji, w stopce pozostaje wymagane przez AGPL
   §7b „Powered by Hi.Events” z linkiem do hi.events.
 
+## v19 — przegląd polskich tłumaczeń i polska walidacja (2026-12-27)
+
+- **Terminologia odprawy (`frontend/src/locales/pl.po`, ~100 wpisów; `backend/lang/pl.json`):**
+  „check-in / check-in list / check out” ujednolicone na **odprawa / odprawić / odprawiony /
+  cofnąć odprawę** (wcześniej mieszanka „weryfikacja”, „zameldowanie”, „lista check-in”).
+- **`frontend/src/locales/pl.po`: ~280 poprawionych tłumaczeń** — błędy maszynowe (kalki,
+  zła zgoda i rodzaj, literówki w rodzaju „Zrealizaowane”, „oarz”, „linka”), błędne znaczenia
+  (np. `Charge` → „Obciąż” zamiast „Pobierz”, `Subtotal` → „Suma częściowa”, `Failed At` →
+  „Czas niepowodzenia”, `Early bird` zostaje „Early bird” zamiast „Wcześniak”), spójny
+  glosariusz (occurrence → termin, tier → poziom, slot → przedział czasowy, impersonation →
+  podszywanie się, waitlist → lista oczekujących, `e-mail` zamiast `email`, tryb „Ty” zamiast
+  „Proszę sprawdzić”).
+- **`backend/lang/pl/{validation,auth,passwords,pagination}.php` (nowe pliki):** przy
+  `APP_LOCALE=pl` Laravel nie miał polskich plików językowych i zwracał surowe klucze
+  (`validation.required`, `auth.failed`) w odpowiedziach 422. Polskie komunikaty walidacji
+  z mapą `attributes` („Pole adres e-mail jest wymagane.”).
+- **`backend/lang/pl.json`:** +44 brakujące klucze (m.in. tematy maili: „Masz nowe zamówienie!”,
+  „Zwrot środków za zamówienie”, „Zaproszenie do :appName”, treść maila o odwołaniu terminu),
+  poprawki terminologii odprawy, tłumaczenia komunikatów frameworka (`Unauthenticated.`,
+  `The given data was invalid.`, `(and :count more errors)`, `CSRF token mismatch.`, 403/404).
+- **`CheckInAttendeeHandler`:** komunikat `Cannot check :actionName attendee…`, który podstawiał
+  `__('in')`/`__('out')` („wejście”/„wyjście”), rozdzielony na dwa pełne zdania dla check-in
+  i check-out — po polsku nie dało się go poprawnie przetłumaczyć z tym placeholderem.
+- **`Handler` + `UnauthorizedException`:** odpowiedzi frameworka z twardo wpisanym angielskim —
+  401 `Unauthenticated.` (sesja wygasła), 404 `ModelNotFoundException` („No query results for
+  model […]”), 403 `AuthorizationException` („This action is unauthorized.”) oraz domyślny
+  komunikat `UnauthorizedException` — przechodzą teraz przez `__()` i mają polskie wersje
+  w `lang/pl.json`.
+- **Twardo wpisany angielski w komponentach (teraz w katalogu Lingui):** demo-bilet na ekranie logowania
+  (`AuthShell`), strefa przesyłania obrazu (`ImageUploadDropzone`), tabela/logi webhooków,
+  raporty („Report not found”, „Back to Reports”), przycisk „Create” w kodach promocyjnych,
+  placeholdery zakresu dat i faktury — objęte katalogiem `pl.po` (13 nowych wpisów).

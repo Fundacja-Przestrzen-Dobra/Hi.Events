@@ -5,6 +5,9 @@ namespace HiEvents\Exceptions;
 use HiEvents\Enterprise\Licensing\Exceptions\FeatureNotLicensedException;
 use HiEvents\Enterprise\Sso\Exceptions\SsoRequiredException;
 use HiEvents\Services\Domain\Auth\AuthUserService;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\AuthenticationException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\JsonResponse;
@@ -100,9 +103,29 @@ class Handler extends ExceptionHandler
             ], Response::HTTP_TOO_MANY_REQUESTS, $exception->getHeaders());
         }
 
+        if ($exception instanceof AuthenticationException && $request->expectsJson()) {
+            return response()->json([
+                'message' => __('Unauthenticated.'),
+            ], Response::HTTP_UNAUTHORIZED);
+        }
+
+        if ($exception instanceof ModelNotFoundException) {
+            return response()->json([
+                'message' => __('Resource not found'),
+            ], 404);
+        }
+
+        if ($exception instanceof AuthorizationException) {
+            return response()->json([
+                'message' => $exception->getMessage() === 'This action is unauthorized.'
+                    ? __('This action is unauthorized.')
+                    : $exception->getMessage(),
+            ], $exception->hasStatus() ? $exception->status() : Response::HTTP_FORBIDDEN);
+        }
+
         if ($exception instanceof ResourceNotFoundException || $exception instanceof SymfonyResourceNotFoundException) {
             return response()->json([
-                'message' => $exception->getMessage() ?: 'Resource not found',
+                'message' => $exception->getMessage() ?: __('Resource not found'),
             ], 404);
         }
 

@@ -48,29 +48,29 @@ const FeaturePanel = () => {
                         <div className={classes.ticketInner}>
                             <div className={classes.ticketMain}>
                                 <div className={classes.ticketTop}>
-                                    <span>Admit One</span>
+                                    <span>{t`Admit One`}</span>
                                     <span>№ 000482</span>
                                 </div>
-                                <div className={classes.ticketTitle}>Dublin Jazz Festival</div>
-                                <div className={classes.ticketMeta}>Sat, Aug 16 · 8:00 PM · Dublin</div>
+                                <div className={classes.ticketTitle}>{t`Dublin Jazz Festival`}</div>
+                                <div className={classes.ticketMeta}>{t`Sat, Aug 16 · 8:00 PM · Dublin`}</div>
                                 <div className={classes.ticketFields}>
                                     <div className={classes.ticketField}>
-                                        <span>Door</span>
+                                        <span>{t`Door`}</span>
                                         <strong>3</strong>
                                     </div>
                                     <div className={classes.ticketField}>
-                                        <span>Seat</span>
+                                        <span>{t`Seat`}</span>
                                         <strong>GA</strong>
                                     </div>
                                     <div className={classes.ticketField}>
-                                        <span>Price</span>
+                                        <span>{t`Price`}</span>
                                         <strong>€89.00</strong>
                                     </div>
                                 </div>
                                 <div className={classes.barcode}/>
                             </div>
                             <div className={classes.ticketStub}>
-                                <span className={classes.stubLabel}>Admit One</span>
+                                <span className={classes.stubLabel}>{t`Admit One`}</span>
                                 <svg className={classes.stubQr} viewBox="0 0 25 25">
                                     <path fillRule="evenodd" d="M0 0h7v7H0zm1 1v5h5V1z"/>
                                     <rect x="2" y="2" width="3" height="3"/>
@@ -104,7 +104,7 @@ const FeaturePanel = () => {
                             </div>
                         </div>
                     </div>
-                    <div className={classes.stamp}>Sold Out</div>
+                    <div className={classes.stamp}>{t`Sold Out`}</div>
                 </div>
             </div>
 
