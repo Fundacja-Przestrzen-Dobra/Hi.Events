@@ -63,6 +63,20 @@ class PaymentRequestFactoryTest extends TestCase
         $this->assertStringContainsString('/api/public/webhooks/payments/payu', (string) $request->notifyUrl);
     }
 
+    public function test_it_gives_every_payment_attempt_its_own_provider_reference(): void
+    {
+        $order = $this->order();
+
+        $first = (new PaymentRequestFactory)->fromOrder($order, PaymentProviders::PAYU, eventId: 7);
+        $second = (new PaymentRequestFactory)->fromOrder($order, PaymentProviders::PAYU, eventId: 7, attempt: 2);
+        $third = (new PaymentRequestFactory)->fromOrder($order, PaymentProviders::PAYU, eventId: 7, attempt: 3);
+
+        // The first attempt keeps the bare short id (PayU's extOrderId falls back to it).
+        $this->assertNull($first->providerOrderReference);
+        $this->assertSame('o_ABC123-2', $second->providerOrderReference);
+        $this->assertSame('o_ABC123-3', $third->providerOrderReference);
+    }
+
     public function test_it_falls_back_to_the_configured_frontend_url(): void
     {
         config(['app.frontend_url' => 'https://zapisy.example.org']);

@@ -4,6 +4,12 @@ import {IdParam} from "../types.ts";
 
 export const GET_ORDER_PAYMENT_STATUS_PUBLIC_QUERY_KEY = 'getOrderPaymentStatusPublic';
 
+interface UseGetOrderPaymentStatusPublicOptions {
+    enabled?: boolean;
+    /** Keep asking while a redirect payment is still being processed by the provider. */
+    refetchInterval?: number | false;
+}
+
 /**
  * Polls / asks the provider about an order's payment.
  *
@@ -12,7 +18,12 @@ export const GET_ORDER_PAYMENT_STATUS_PUBLIC_QUERY_KEY = 'getOrderPaymentStatusP
  * for a webhook that never arrived; the request is only made when the checkout has
  * already waited for the webhook.
  */
-export const useGetOrderPaymentStatusPublic = (eventId: IdParam, orderShortId: IdParam, verify: boolean = false) => {
+export const useGetOrderPaymentStatusPublic = (
+    eventId: IdParam,
+    orderShortId: IdParam,
+    verify: boolean = false,
+    options: UseGetOrderPaymentStatusPublicOptions = {},
+) => {
     return useQuery({
         queryKey: [GET_ORDER_PAYMENT_STATUS_PUBLIC_QUERY_KEY, eventId, orderShortId, verify],
 
@@ -26,5 +37,7 @@ export const useGetOrderPaymentStatusPublic = (eventId: IdParam, orderShortId: I
         },
 
         retry: false,
+        enabled: options.enabled ?? true,
+        refetchInterval: options.refetchInterval ?? false,
     });
 }

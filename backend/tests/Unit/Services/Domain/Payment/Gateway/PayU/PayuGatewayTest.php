@@ -71,6 +71,36 @@ class PayuGatewayTest extends TestCase
         });
     }
 
+    public function test_it_uses_the_attempt_reference_as_ext_order_id_on_a_retry(): void
+    {
+        // PayU rejects a second order with the same extOrderId (ERROR_ORDER_NOT_UNIQUE),
+        // so a retry of an unpaid order must arrive with a unique merchant reference.
+        Http::fake([
+            '*/pl/standard/user/oauth/authorize' => Http::response(['access_token' => 'token-1'], 200),
+            '*/api/v2_1/orders' => Http::response([
+                'orderId' => 'PAYU-ORDER-2',
+                'redirectUri' => 'https://secure.snd.payu.com/pay/?orderId=PAYU-ORDER-2',
+            ], 201),
+        ]);
+
+        $this->gateway()->createPayment(new CreatePaymentRequestDTO(
+            orderId: 10,
+            orderShortId: 'o_ABC123',
+            amount: MoneyValue::fromFloat(200.00, 'PLN'),
+            currencyCode: 'PLN',
+            description: 'Warsztat dla małżeństw',
+            providerOrderReference: 'o_ABC123-2',
+            products: [
+                ['name' => 'Udział pary', 'unitPrice' => MoneyValue::fromFloat(200.00, 'PLN'), 'quantity' => 1],
+            ],
+        ));
+
+        Http::assertSent(function (ClientRequest $request): bool {
+            return str_ends_with($request->url(), '/api/v2_1/orders')
+                && $request->data()['extOrderId'] === 'o_ABC123-2';
+        });
+    }
+
     public function test_it_reads_the_redirect_url_from_a_302_response(): void
     {
         // PayU answers the redirect flow with 302 + Location. The client must not

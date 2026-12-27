@@ -37,6 +37,8 @@ interface HomepageInfoMessageProps {
     link?: string;
     linkText?: string;
     status?: StatusType;
+    /** Buttons or links shown under the message (e.g. retry / back actions). */
+    actions?: React.ReactNode;
 }
 
 export const HomepageInfoMessage = ({
@@ -45,6 +47,7 @@ export const HomepageInfoMessage = ({
                                         link,
                                         linkText,
                                         status = 'info',
+                                        actions,
                                     }: HomepageInfoMessageProps) => {
     const emoji = getStatusEmoji(status);
 
@@ -70,6 +73,12 @@ export const HomepageInfoMessage = ({
                     >
                         {linkText}
                     </Button>
+                )}
+
+                {actions && (
+                    <div className={classes.actions}>
+                        {actions}
+                    </div>
                 )}
             </div>
         </div>

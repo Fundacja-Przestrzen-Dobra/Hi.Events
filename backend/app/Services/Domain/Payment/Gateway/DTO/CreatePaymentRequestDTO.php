@@ -23,6 +23,12 @@ final class CreatePaymentRequestDTO
         public readonly ?string $buyerIp = null,
         public readonly ?string $returnUrl = null,
         public readonly ?string $notifyUrl = null,
+        /**
+         * Merchant-side reference for this payment attempt. Providers that require it to be
+         * unique per point of sale (PayU's extOrderId) get a suffixed value on a retry of the
+         * same order; null means "use orderShortId".
+         */
+        public readonly ?string $providerOrderReference = null,
         /** @var array<int, array{name: string, unitPrice: MoneyValue, quantity: int}> */
         public readonly array $products = [],
     ) {

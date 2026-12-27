@@ -54,7 +54,9 @@ class PayuClient
             'description' => $request->description,
             'currencyCode' => $request->currencyCode,
             'totalAmount' => (string) $request->amount->toMinorUnit(),
-            'extOrderId' => $request->orderShortId,
+            // PayU requires extOrderId to be unique per POS, so retries of the same order
+            // arrive with a suffixed merchant reference (see PaymentRequestFactory).
+            'extOrderId' => $request->providerOrderReference ?? $request->orderShortId,
             'products' => array_map(
                 fn (array $product): array => [
                     'name' => $product['name'],

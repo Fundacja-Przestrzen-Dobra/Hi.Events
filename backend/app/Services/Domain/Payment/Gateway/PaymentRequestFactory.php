@@ -23,6 +23,7 @@ class PaymentRequestFactory
         int $eventId,
         ?string $buyerIp = null,
         ?string $returnBaseUrl = null,
+        int $attempt = 1,
     ): CreatePaymentRequestDTO {
         $currency = (string) $order->getCurrency();
         $orderShortId = (string) $order->getShortId();
@@ -53,8 +54,21 @@ class PaymentRequestFactory
                 '/api/public/webhooks/payments/%s',
                 strtolower($provider->value)
             )),
+            // PayU rejects a second order with the same extOrderId (ERROR_ORDER_NOT_UNIQUE),
+            // so a retry of an unpaid order needs its own reference. The first attempt keeps
+            // the plain short id for continuity with existing orders and webhooks.
+            providerOrderReference: $this->providerOrderReference($orderShortId, $attempt),
             products: $this->products($order, $currency),
         );
+    }
+
+    private function providerOrderReference(string $orderShortId, int $attempt): ?string
+    {
+        if ($attempt <= 1) {
+            return null;
+        }
+
+        return sprintf('%s-%d', $orderShortId, $attempt);
     }
 
     /**

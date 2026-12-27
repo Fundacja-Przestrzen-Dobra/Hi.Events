@@ -77,11 +77,19 @@ class PaymentWebhookActionPublic extends BaseAction
             ->where('provider', $provider->value)
             ->where('provider_reference', $event->providerReference);
 
-        if ($orderShortId === null) {
-            return;
-        }
+        $payment = (clone $paymentRow)->first(['id', 'order_id']);
 
-        $order = Order::query()->where('short_id', $orderShortId)->first();
+        // The stored payment row knows which order was charged; the provider's merchant
+        // reference (PayU's extOrderId) can carry a retry suffix ("o_abc-2"), so it is
+        // only a fallback.
+        $order = $payment !== null
+            ? Order::query()->find($payment->order_id)
+            : null;
+
+        if ($order === null && $orderShortId !== null) {
+            $order = Order::query()->where('short_id', $orderShortId)->first()
+                ?? Order::query()->where('short_id', $this->stripRetrySuffix($orderShortId))->first();
+        }
 
         if ($order === null) {
             return;
@@ -117,5 +125,14 @@ class PaymentWebhookActionPublic extends BaseAction
             // Already paid orders throw a conflict; that is a success for us.
             report($exception);
         }
+    }
+
+    /**
+     * Retries of the same order send a provider reference of "o_abc-2", "o_abc-3", ...
+     * The order itself is always stored under the bare short id.
+     */
+    private function stripRetrySuffix(string $orderShortId): string
+    {
+        return (string) preg_replace('/-\d+$/', '', $orderShortId);
     }
 }

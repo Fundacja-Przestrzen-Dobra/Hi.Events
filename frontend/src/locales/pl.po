@@ -3085,6 +3085,10 @@ msgstr "Powrót do strony wydarzenia"
 msgid "Back to messages"
 msgstr "Powrót do wiadomości"
 
+#: src/components/routes/product-widget/PaymentReturn/index.tsx:161
+msgid "Back to payment"
+msgstr "Wróć do płatności"
+
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:246
 msgid "Back to QR code"
 msgstr "Wróć do kodu QR"
@@ -5491,6 +5495,11 @@ msgstr "Nie udało się zapisać kolejności zdjęć. Spróbuj ponownie."
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleCalendar.tsx:132
 msgid "Could not schedule this slot. Please try again."
 msgstr "Nie udało się zaplanować tego przedziału czasowego. Spróbuj ponownie."
+
+#: src/components/routes/product-widget/Payment/index.tsx:110
+#: src/components/routes/product-widget/PaymentReturn/index.tsx:124
+msgid "Could not start the payment. Please try again or contact the event organizer."
+msgstr "Nie udało się rozpocząć płatności. Spróbuj ponownie lub skontaktuj się z organizatorem wydarzenia."
 
 #: src/components/routes/event/Lineup/LineupPreview.tsx:72
 msgid "Could not update {name}"
@@ -20087,6 +20096,10 @@ msgstr "Ta nazwa jest widoczna dla użytkowników końcowych"
 msgid "This occurrence is at capacity"
 msgstr "Ten termin osiągnął limit miejsc"
 
+#: src/components/routes/product-widget/PaymentReturn/index.tsx:173
+msgid "This order can no longer be paid. Please start a new order."
+msgstr "Tego zamówienia nie można już opłacić. Złóż nowe zamówienie."
+
 #: src/components/forms/StripeCheckoutForm/index.tsx:132
 msgid "This order has already been paid."
 msgstr "To zamówienie zostało już opłacone."
@@ -20794,6 +20807,10 @@ msgstr "Spróbuj Hi.Events za darmo"
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:199
 msgid "Try it"
 msgstr "Wypróbuj"
+
+#: src/components/routes/product-widget/PaymentReturn/index.tsx:158
+msgid "Try paying again"
+msgstr "Spróbuj ponownie zapłacić"
 
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:126
 msgid "Try some answers to see follow-up questions. Nothing is saved."
@@ -23381,6 +23398,10 @@ msgstr "Twoje miejsca są zarezerwowane do {0}. Każdy, kto ma link, może zapł
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:238
 msgid "Your places are reserved. The organizer will confirm your order once your payment arrives."
 msgstr "Twoje miejsca są zarezerwowane. Organizator potwierdzi zamówienie po otrzymaniu Twojej płatności."
+
+#: src/components/routes/product-widget/PaymentReturn/index.tsx:148
+msgid "Your places are still reserved. You can try paying again."
+msgstr "Twoje miejsca są nadal zarezerwowane. Możesz spróbować zapłacić ponownie."
 
 #: src/components/common/PlatformFeesSettings/index.tsx:152
 msgid "Your Plan"

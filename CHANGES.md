@@ -445,3 +445,40 @@ konfiguracji nie dostają żadnych pytań. Istniejące wydarzenia uzupełnia ide
   (`AuthShell`), strefa przesyłania obrazu (`ImageUploadDropzone`), tabela/logi webhooków,
   raporty („Report not found”, „Back to Reports”), przycisk „Create” w kodach promocyjnych,
   placeholdery zakresu dat i faktury — objęte katalogiem `pl.po` (13 nowych wpisów).
+
+## v20 — ponowienie płatności po nieudanej próbie (2026-12-27)
+
+Po nieudanej płatności PayU (karta odrzucona, porzucona strona PayU, brak potwierdzenia po
+powrocie) checkout pokazywał tylko kartę „Nie mogliśmy potwierdzić Twojej płatności…”, a jedyną
+drogą było anulowanie zamówienia i rozpoczęcie od nowa (przycisk wstecz → „Czy na pewno chcesz
+wyjść?” → „Tak, anuluj moje zamówienie”). Ponowienie płatności nie było możliwe z UI, a ponowne
+`POST .../payments/payu/intent` dla tego samego zamówienia kończyło się błędem 500, bo PayU
+odrzuca drugie zamówienie z tym samym `extOrderId` (`ERROR_ORDER_NOT_UNIQUE`, sprawdzone na
+sandboxie po anulowaniu zamówienia).
+
+| plik | zmiana |
+| --- | --- |
+| `frontend/src/components/routes/product-widget/PaymentReturn/index.tsx` | po powrocie z PayU: 10 s czekania na webhook → do 40 s ponownego `verify=1` co 4 s (powolne potwierdzenie u dostawcy nie pokazuje już fałszywego błędu) → dopiero potem karta błędu z przyciskiem „Spróbuj ponownie zapłacić” (nowa próba płatności PayU na tym samym zamówieniu, bez anulowania), „Wróć do płatności” oraz — gdy zamówienie wygasło/nie można już zapłacić — „Powrót do strony wydarzenia” |
+| `frontend/src/queries/useGetOrderPaymentStatusPublic.ts` | opcje `enabled` / `refetchInterval` dla powtarzanego `verify` |
+| `frontend/src/components/routes/product-widget/Payment/index.tsx` | komunikat „Twoja płatność nie powiodła się. Spróbuj ponownie.” po powrocie z `?payment_failed=true`; obsługa odpowiedzi `ORDER_ALREADY_PAID` (przejście do podsumowania) |
+| `frontend/src/components/common/HomepageInfoMessage/index.tsx` | opcjonalny slot `actions` (przyciski pod komunikatem) |
+| `frontend/src/locales/pl.po` | nowe komunikaty ponowienia płatności po polsku |
+| `backend/app/Http/Actions/Orders/Payment/Gateway/CreatePaymentIntentActionPublic.php` | walidacja stanu zamówienia (opłacone/anulowane/wygasłe → 422 z polskim komunikatem, `ORDER_ALREADY_PAID` → 409 z `error_code`), numer próby płatności (kolejny `extOrderId`), obsługa błędu dostawcy (502 zamiast 500), przed kolejną próbą uzgodnienie statusu wcześniejszych prób z providerem (`OrderPaymentReconciler`) — ponowienie nie może obciążyć dwa razy płatności, która faktycznie przeszła |
+| `backend/app/Services/Domain/Payment/Gateway/PaymentRequestFactory.php` | `attempt` → `providerOrderReference`: pierwsza próba `o_xxx`, kolejne `o_xxx-2`, `o_xxx-3`… |
+| `backend/app/Services/Domain/Payment/Gateway/DTO/CreatePaymentRequestDTO.php` | pole `providerOrderReference` |
+| `backend/app/Services/Domain/Payment/Gateway/PayU/PayuClient.php` | `extOrderId` z `providerOrderReference` (gdy ustawione) |
+| `backend/app/Services/Domain/Payment/Gateway/OrderPaymentReconciler.php` | wyodrębnione z `GetPaymentStatusActionPublic` (wspólne dla `?verify=1` i ponowienia płatności) |
+| `backend/app/Http/Actions/Orders/Payment/Gateway/GetPaymentStatusActionPublic.php` | korzysta z `OrderPaymentReconciler` |
+| `backend/app/Http/Actions/Orders/Payment/Gateway/PaymentWebhookActionPublic.php` | webhook rozwiązuje zamówienie po wierszu `order_payments` (a nie po samym `extOrderId`), więc działa też dla prób z sufiksem `-2`, `-3`… |
+| `backend/lang/pl.json` | komunikaty: zamówienie opłacone / anulowane / nie udało się rozpocząć płatności |
+| testy | `PaymentRequestFactoryTest` (numeracja prób), `PayuGatewayTest` (extOrderId z sufiksem próby) |
+
+Zweryfikowane lokalnie na `hi.events-malzenstwo:v2.2.0-payu` + sandbox PayU: po anulowaniu
+zamówienia PayU ponowne `intent` tworzy nowe zamówienie PayU (`extOrderId=o_xxx-2`, HTTP 200),
+webhook z `extOrderId=o_xxx-2` rozlicza zamówienie (COMPLETED/PAYMENT_RECEIVED/PAYU), a
+zamówienie opłacone/wygasłe odrzuca kolejną próbę polskim komunikatem 422 (opłacone: 409 z
+`error_code=ORDER_ALREADY_PAID`). Pełny przepływ w przeglądarce na lokalnym stacku: wejście w
+`payment_return` bez płatności → 10 s „Przetwarzamy…”, 40 s „Prawie gotowe…” → karta błędu z
+„Spróbuj ponownie zapłacić” → nowe zamówienie PayU (`o_xxx-2`) → płatność testową kartą →
+powrót → `verify` rozlicza zamówienie i przechodzi do podsumowania. Pełny zestaw Unit (2557
+testów) i `tsc --noEmit` przechodzą.

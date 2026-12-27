@@ -1,10 +1,10 @@
 import React, {useState} from "react";
-import {useNavigate, useParams} from "react-router";
+import {useNavigate, useParams, useSearchParams} from "react-router";
 import {CheckoutContent} from "../../../layouts/Checkout/CheckoutContent";
 import {CheckoutStepTitle} from "../../../layouts/Checkout/CheckoutStepTitle";
 import {StripePaymentMethod} from "./PaymentMethods/Stripe";
 import {OfflinePaymentMethod} from "./PaymentMethods/Offline";
-import {Button, Group, Text} from "@mantine/core";
+import {Alert, Button, Group, Text} from "@mantine/core";
 import {IconBuildingBank, IconCreditCard, IconLock, IconWallet} from "@tabler/icons-react";
 import {formatCurrency} from "../../../../utilites/currency.ts";
 import {t, Trans} from "@lingui/macro";
@@ -31,9 +31,12 @@ import {
 const Payment = () => {
     const navigate = useNavigate();
     const {eventId, orderShortId} = useParams();
+    const [searchParams] = useSearchParams();
     const {data: order, isFetched: isOrderFetched} = useGetOrderPublic(eventId, orderShortId, ['event']);
     const isLoading = !isOrderFetched;
     const checkoutEvent = order?.event;
+    const previousPaymentFailed = order?.payment_status === 'PAYMENT_FAILED'
+        || searchParams.get('payment_failed') === 'true';
     const [isPaymentLoading, setIsPaymentLoading] = useState(false);
     const [activePaymentMethod, setActivePaymentMethod] = useState<'STRIPE' | 'PAYU' | 'OFFLINE' | null>(null);
     const [submitHandler, setSubmitHandler] = useState<(() => Promise<void>) | null>(null);
@@ -106,6 +109,13 @@ const Payment = () => {
                 window.location.assign(redirectUrl);
             } catch (error: any) {
                 setIsPaymentLoading(false);
+
+                if (error?.response?.data?.error_code === 'ORDER_ALREADY_PAID') {
+                    // An earlier attempt actually went through — show the settled order.
+                    navigate(eventCheckoutPath(eventId, orderShortId, 'summary'), {replace: true});
+                    return;
+                }
+
                 showError(error?.response?.data?.message || t`Could not start the payment. Please try again or contact the event organizer.`);
             }
         } else if (activePaymentMethod === 'OFFLINE') {
@@ -151,6 +161,12 @@ const Payment = () => {
 
                 {(checkoutEvent && order && hasPaymentLink && !isPaymentLinkPayer) && (
                     <PaymentLinkActiveNotice order={order} event={checkoutEvent} onShareClick={paymentLinkModal.open}/>
+                )}
+
+                {previousPaymentFailed && (
+                    <Alert color="red" mb={16} data-testid="payment-failed-alert">
+                        {t`Your payment was unsuccessful. Please try again.`}
+                    </Alert>
                 )}
 
                 {(checkoutEvent && order) && (

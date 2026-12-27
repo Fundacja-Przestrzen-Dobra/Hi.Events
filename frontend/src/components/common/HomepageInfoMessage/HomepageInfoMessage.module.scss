@@ -101,6 +101,13 @@ $transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   color: var(--secondary-color, var(--checkout-text-secondary, #6B7280));
 }
 
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
 .helpLink {
   color: var(--primary-color, var(--checkout-accent, var(--mantine-primary-color-filled)));
   text-decoration: none;
