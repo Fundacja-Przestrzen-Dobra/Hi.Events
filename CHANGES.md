@@ -458,7 +458,7 @@ sandboxie po anulowaniu zamówienia).
 
 | plik | zmiana |
 | --- | --- |
-| `frontend/src/components/routes/product-widget/PaymentReturn/index.tsx` | po powrocie z PayU: 10 s czekania na webhook → do 40 s ponownego `verify=1` co 4 s (powolne potwierdzenie u dostawcy nie pokazuje już fałszywego błędu) → dopiero potem karta błędu z przyciskiem „Spróbuj ponownie zapłacić” (nowa próba płatności PayU na tym samym zamówieniu, bez anulowania), „Wróć do płatności” oraz — gdy zamówienie wygasło/nie można już zapłacić — „Powrót do strony wydarzenia” |
+| `frontend/src/components/routes/product-widget/PaymentReturn/index.tsx` | po powrocie z PayU: 10 s czekania na webhook → `verify=1`; gdy dostawca odrzucił już wszystkie próby (`FAILED`/`CANCELED`, żadnej `PENDING`) od razu karta błędu, a gdy płatność może się jeszcze przetwarzać — ponawianie `verify=1` co 4 s do 40 s (powolne potwierdzenie u dostawcy nie pokazuje fałszywego błędu) → karta błędu z przyciskiem „Spróbuj ponownie zapłacić” (nowa próba płatności PayU na tym samym zamówieniu, bez anulowania), „Wróć do płatności” oraz — gdy zamówienie wygasło/nie można już zapłacić — „Powrót do strony wydarzenia” |
 | `frontend/src/queries/useGetOrderPaymentStatusPublic.ts` | opcje `enabled` / `refetchInterval` dla powtarzanego `verify` |
 | `frontend/src/components/routes/product-widget/Payment/index.tsx` | komunikat „Twoja płatność nie powiodła się. Spróbuj ponownie.” po powrocie z `?payment_failed=true`; obsługa odpowiedzi `ORDER_ALREADY_PAID` (przejście do podsumowania) |
 | `frontend/src/components/common/HomepageInfoMessage/index.tsx` | opcjonalny slot `actions` (przyciski pod komunikatem) |
