@@ -99,9 +99,23 @@ export const PaymentReturn = () => {
             return;
         }
 
-        if (paymentStatusQuery.data?.order_status === 'COMPLETED') {
+        const data = paymentStatusQuery.data;
+
+        if (!data) {
+            return;
+        }
+
+        if (data.order_status === 'COMPLETED') {
             trackPurchaseOnce();
             navigate(eventCheckoutPath(eventId, orderShortId, 'summary'), {replace: true});
+            return;
+        }
+
+        // Every attempt is already rejected (the provider says failed/cancelled):
+        // waiting longer cannot change the outcome, so offer the retry right away.
+        const payments = data.payments ?? [];
+        if (!payments.some((payment) => payment.status === 'PENDING')) {
+            setPhase('unconfirmed');
         }
     }, [phase, paymentStatusQuery.isFetched, paymentStatusQuery.data]);
 
