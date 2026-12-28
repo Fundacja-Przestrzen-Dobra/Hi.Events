@@ -482,3 +482,16 @@ zamówienie opłacone/wygasłe odrzuca kolejną próbę polskim komunikatem 422 
 „Spróbuj ponownie zapłacić” → nowe zamówienie PayU (`o_xxx-2`) → płatność testową kartą →
 powrót → `verify` rozlicza zamówienie i przechodzi do podsumowania. Pełny zestaw Unit (2557
 testów) i `tsc --noEmit` przechodzą.
+
+## v21 — etykieta zakładki: „Przelew/BLIK na telefon” (2026-12-28)
+
+Treść instrukcji przelewu na produkcji (15 wydarzeń, pole `offline_payment_instructions`,
+poza repo) zawiera teraz BLIK na telefon Fundacji (736 860 340) obok numeru konta Nest Bank;
+bez zdania „przy BLIK-u wystarczy numer zamówienia”. W repo zmiana tylko w UI:
+
+| plik | zmiana |
+| --- | --- |
+| `frontend/src/components/routes/product-widget/Payment/index.tsx` | etykieta zakładki `OFFLINE`: „Przelew” → „Przelew/BLIK na telefon” |
+| `frontend/src/components/routes/product-widget/Payment/Payment.module.scss` | zakładki metod płatności: równe szerokości (`flex: 1 1 auto`, `justify-content: center`), zawijanie na wąskich ekranach (`flex-wrap: wrap`) i mniejszy padding, żeby dłuższa etykieta mieściła się na telefonie |
+
+Zweryfikowane lokalnie (build + przeglądarka 360 px) i na produkcji po wdrożeniu obrazu.

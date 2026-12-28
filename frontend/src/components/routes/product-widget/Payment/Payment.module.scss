@@ -22,14 +22,17 @@ $transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 
 .paymentMethodTabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
 .paymentMethodTab {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 10px 16px;
+  flex: 1 1 auto;
+  padding: 10px 14px;
   background: var(--checkout-surface, #FFFFFF);
   border: 1px solid var(--checkout-border, #E5E7EB);
   border-radius: $radius-xs;

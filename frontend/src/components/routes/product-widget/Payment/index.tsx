@@ -212,7 +212,7 @@ const Payment = () => {
                                 onClick={() => setActivePaymentMethod('OFFLINE')}
                             >
                                 <IconBuildingBank size={18}/>
-                                <span>{t`Przelew`}</span>
+                                <span>{t`Przelew/BLIK na telefon`}</span>
                             </button>
                         </div>
                     </div>
