@@ -33,7 +33,11 @@ return [
      * Standard registration questions copied into every newly created event of the
      * given organizer (keyed by organizer id; Fundacja Przestrzeń Dobra = 1).
      * Extra event-specific questions can still be added in the panel — these are only
-     * the baseline (spouse's first name, spouse informed, terms & privacy acceptance).
+     * the baseline (spouse's first name, optional phone and wedding date, spouse
+     * informed, terms & privacy acceptance).
+     *
+     * Order matters: the two optional fields sit between the spouse's first name and the
+     * confirmations, so consents are always the last block before the optional newsletter.
      */
     'default_event_questions' => [
         1 => [
@@ -42,6 +46,20 @@ return [
                 'description' => 'Podaj wyłącznie imię współmałżonka lub współmałżonki — nazwisko nie jest potrzebne.',
                 'type' => 'SINGLE_LINE_TEXT',
                 'required' => true,
+                'options' => null,
+            ],
+            [
+                'title' => 'Telefon kontaktowy (opcjonalnie)',
+                'description' => 'Podaj numer, na który możemy zadzwonić lub wysłać SMS wyłącznie w sprawach organizacyjnych tego wydarzenia — np. gdy zmieni się godzina lub miejsce albo wydarzenie zostanie odwołane. Nie wysyłamy na ten numer informacji marketingowych.',
+                'type' => 'PHONE',
+                'required' => false,
+                'options' => null,
+            ],
+            [
+                'title' => 'Data zawarcia małżeństwa (opcjonalnie)',
+                'description' => 'Podaj, jeśli chcesz — pomaga nam lepiej planować kolejne wydarzenia. Wykorzystujemy ją wyłącznie w zbiorczych statystykach; nie używamy jej do marketingu.',
+                'type' => 'DATE',
+                'required' => false,
                 'options' => null,
             ],
             [

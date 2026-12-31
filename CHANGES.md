@@ -495,3 +495,28 @@ bez zdania „przy BLIK-u wystarczy numer zamówienia”. W repo zmiana tylko w 
 | `frontend/src/components/routes/product-widget/Payment/Payment.module.scss` | zakładki metod płatności: równe szerokości (`flex: 1 1 auto`, `justify-content: center`), zawijanie na wąskich ekranach (`flex-wrap: wrap`) i mniejszy padding, żeby dłuższa etykieta mieściła się na telefonie |
 
 Zweryfikowane lokalnie (build + przeglądarka 360 px) i na produkcji po wdrożeniu obrazu.
+
+## v22 — telefon kontaktowy i data zawarcia małżeństwa w pytaniach domyślnych (2026-12-31)
+
+Szablon `default_event_questions` organizatora 1 (Fundacja Przestrzeń Dobra) ma teraz pięć
+pytań zamiast trzech: między „Imię współmałżonka / współmałżonki” a wymaganymi checkboxami
+zgód stoją dwa **opcjonalne** pytania:
+
+- `Telefon kontaktowy (opcjonalnie)` (`PHONE`, `required = false`) — kontakt organizacyjny
+  dotyczący wydarzenia (zmiana godziny/miejsca, odwołanie); podstawa art. 6 ust. 1 lit. b RODO;
+- `Data zawarcia małżeństwa (opcjonalnie)` (`DATE`, `required = false`) — zbiorcze statystyki
+  i planowanie wydarzeń; podstawa art. 6 ust. 1 lit. f RODO.
+
+Puste odpowiedzi na pytania opcjonalne nie tworzą wiersza w `question_answers`. Kod
+`CreateEventService::createDefaultQuestions()` bez zmian (obsługuje `PHONE`/`DATE` od v17);
+zmiana to wyłącznie dane szablonu w `backend/config/malzenstwo.php`. Istniejące wydarzenia
+uzupełnia (i porządkuje przez `POST /events/{id}/questions/sort`) skrypt
+`ops/ensure-couple-questions.py` w repo portalu.
+
+| plik | zmiana |
+| --- | --- |
+| `backend/config/malzenstwo.php` | dwa opcjonalne pytania (`PHONE`, `DATE`) w `default_event_questions.1`, kolejność: imię współmałżonka → telefon → data ślubu → potwierdzenia |
+
+Zweryfikowane lokalnie: nowe wydarzenie organizatora 1 dostaje 5 pytań w poprawnej kolejności
+(`CreateEventServiceTest` 8/8, `php -l`), organizer 2 → 0 pytań; checkout w przeglądarce zapisuje
+telefon i datę w `question_answers`, a zapis bez nich przechodzi bez pustych wierszy.
