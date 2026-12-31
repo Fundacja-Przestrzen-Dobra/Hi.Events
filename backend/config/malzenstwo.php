@@ -33,11 +33,16 @@ return [
      * Standard registration questions copied into every newly created event of the
      * given organizer (keyed by organizer id; Fundacja Przestrzeń Dobra = 1).
      * Extra event-specific questions can still be added in the panel — these are only
-     * the baseline (spouse's first name, optional phone and wedding date, spouse
-     * informed, terms & privacy acceptance).
+     * the baseline (spouse's first name, phone, wedding date, marriage declaration,
+     * spouse informed, terms & privacy acceptance).
      *
-     * Order matters: the two optional fields sit between the spouse's first name and the
+     * Order matters: the data fields sit between the spouse's first name and the
      * confirmations, so consents are always the last block before the optional newsletter.
+     * The phone and the wedding date are REQUIRED (decision 2026-12-31): the phone for
+     * operational contact about the event (a person without a phone can still register by
+     * writing to kontakt@malzenstwo.org), and the date together with the marriage
+     * declaration for eligibility (foundation events are for married couples) and aggregate
+     * statistics.
      */
     'default_event_questions' => [
         1 => [
@@ -49,18 +54,27 @@ return [
                 'options' => null,
             ],
             [
-                'title' => 'Telefon kontaktowy (opcjonalnie)',
-                'description' => 'Podaj numer, na który możemy zadzwonić lub wysłać SMS wyłącznie w sprawach organizacyjnych tego wydarzenia — np. gdy zmieni się godzina lub miejsce albo wydarzenie zostanie odwołane. Nie wysyłamy na ten numer informacji marketingowych.',
+                'title' => 'Telefon kontaktowy',
+                'description' => 'Podaj numer telefonu, na który możemy zadzwonić lub wysłać SMS w sprawach organizacyjnych tego wydarzenia — np. gdy zmieni się godzina lub miejsce albo wydarzenie zostanie odwołane. Nie wysyłamy na ten numer informacji marketingowych. Jeśli nie chcesz podawać numeru, napisz na kontakt@malzenstwo.org — zapiszemy Cię bez telefonu.',
                 'type' => 'PHONE',
-                'required' => false,
+                'required' => true,
                 'options' => null,
             ],
             [
-                'title' => 'Data zawarcia małżeństwa (opcjonalnie)',
-                'description' => 'Podaj, jeśli chcesz — pomaga nam lepiej planować kolejne wydarzenia. Wykorzystujemy ją wyłącznie w zbiorczych statystykach; nie używamy jej do marketingu.',
+                'title' => 'Data zawarcia małżeństwa',
+                'description' => 'Potwierdza, że zapisuje się osoba w związku małżeńskim — wydarzenia Fundacji są przeznaczone dla małżeństw — i pomaga nam planować kolejne wydarzenia (zbiorcze statystyki). Nie wykorzystujemy jej do marketingu ani profilowania; nie wymagamy dokumentów.',
                 'type' => 'DATE',
-                'required' => false,
+                'required' => true,
                 'options' => null,
+            ],
+            [
+                'title' => 'Oświadczenie o pozostawaniu w związku małżeńskim',
+                'description' => 'Wydarzenia Fundacji Przestrzeni Dobra są przeznaczone dla małżeństw. Oświadczenie potwierdza kwalifikację do udziału; w razie wątpliwości organizator może poprosić o potwierdzenie. Złożenie nieprawdziwego oświadczenia może skutkować anulowaniem zapisu zgodnie z Regulaminem zapisów.',
+                'type' => 'CHECKBOX',
+                'required' => true,
+                'options' => [
+                    'Oświadczam, że pozostaję w związku małżeńskim.',
+                ],
             ],
             [
                 'title' => 'Oświadczenie o poinformowaniu współmałżonka',

@@ -520,3 +520,23 @@ uzupełnia (i porządkuje przez `POST /events/{id}/questions/sort`) skrypt
 Zweryfikowane lokalnie: nowe wydarzenie organizatora 1 dostaje 5 pytań w poprawnej kolejności
 (`CreateEventServiceTest` 8/8, `php -l`), organizer 2 → 0 pytań; checkout w przeglądarce zapisuje
 telefon i datę w `question_answers`, a zapis bez nich przechodzi bez pustych wierszy.
+
+## v23 — telefon, data ślubu i oświadczenie o związku małżeńskim jako wymagane pytania (2026-12-31)
+
+Kolejny krok po v22: te same pytania w szablonie `default_event_questions.1` są teraz
+**wymagane**, a między „Data zawarcia małżeństwa” a potwierdzeniami doszło pytanie
+`Oświadczenie o pozostawaniu w związku małżeńskim` (`CHECKBOX`, wymagane) — świadome
+oświadczenie kwalifikacyjne (wydarzenia Fundacji są przeznaczone dla małżeństw) zamiast
+„weryfikacji dokumentowej”. Opis pola telefonu wskazuje alternatywę dla osób bez telefonu
+(zapis mailem na kontakt@malzenstwo.org). Kolejność: imię współmałżonka → telefon →
+data ślubu → oświadczenie o związku małżeńskim → oświadczenie o poinformowaniu
+współmałżonka → regulamin i polityka prywatności.
+
+| plik | zmiana |
+| --- | --- |
+| `backend/config/malzenstwo.php` | `PHONE` i `DATE` `required = true`, nowe `CHECKBOX` „Oświadczenie o pozostawaniu w związku małżeńskim”, zaktualizowane tytuły/opisy |
+
+Zweryfikowane lokalnie: nowe wydarzenie organizatora 1 dostaje 6 wymaganych pytań w tej
+kolejności; checkout w przeglądarce blokuje wysłanie bez telefonu i daty („To pole jest
+wymagane.”), a po uzupełnieniu zapisuje wszystkie odpowiedzi w `question_answers`.
+`CreateEventServiceTest` 8/8, `php -l` czysty.
