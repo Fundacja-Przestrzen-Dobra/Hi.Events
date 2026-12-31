@@ -540,3 +540,23 @@ Zweryfikowane lokalnie: nowe wydarzenie organizatora 1 dostaje 6 wymaganych pyta
 kolejności; checkout w przeglądarce blokuje wysłanie bez telefonu i daty („To pole jest
 wymagane.”), a po uzupełnieniu zapisuje wszystkie odpowiedzi w `question_answers`.
 `CreateEventServiceTest` 8/8, `php -l` czysty.
+
+## v24 — data ślubu jako miesiąc + rok, bez osobnego oświadczenia (2026-12-31)
+
+Poprawka po decyzji organizatorów w tym samym dniu:
+
+- „Data zawarcia małżeństwa” (`DATE`) → **„Miesiąc i rok zawarcia małżeństwa”** (`DROPDOWN`,
+  wymagane): opcje „miesiąc rok” po polsku, od bieżącego roku do 1950, najnowsze na górze
+  (924 pozycje, generowane pętlą w `config/malzenstwo.php`, bez closure, więc `config:cache`
+  działa). Pełna data nie jest zbierana — miesiąc i rok wystarczą do kwalifikacji i statystyk
+  (minimalizacja danych).
+- usunięte pytanie `CHECKBOX` „Oświadczenie o pozostawaniu w związku małżeńskim” z v23 —
+  organizatorzy uznali je za przesadę; nie ma osobnego oświadczenia.
+
+| plik | zmiana |
+| --- | --- |
+| `backend/config/malzenstwo.php` | pytanie o datę ślubu → `DROPDOWN` „Miesiąc i rok zawarcia małżeństwa”, usunięte oświadczenie o związku małżeńskim; szablon = 5 pytań wymaganych |
+
+Zweryfikowane lokalnie: nowe wydarzenie organizatora 1 dostaje 5 pytań (dropdown z 924
+opcjami), checkout zapisuje „czerwiec 2015” w `question_answers`; skrypt w repo portalu
+przemianowuje istniejące pytanie `DATE` na `DROPDOWN` w miejscu (bez duplikatów).
